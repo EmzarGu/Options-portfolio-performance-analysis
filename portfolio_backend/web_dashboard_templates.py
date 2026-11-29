@@ -1015,7 +1015,7 @@ function currentCandidateState(s){
     ${mini("Open options", open || `${fmtNum(s.open_contracts || 0)} contracts`, "", true)}
   </div>`;
 }
-const candidateWidths = {action:214,contract_count:90,strike:92,expiry:116,dte:60,premium:160,roll_close_cost:124,roll_new_credit:128,roll_net_credit:168,incremental_exit_pnl:168,expected_value:140,expected_value_vs_current:160,exercise_result:116,no_exercise_result:136,upside_left:150,upside_foregone:196,exercise_probability:168,delta:96,liquidity:110,tradeability:124,quote_date:116,price_source:170,score:70,score_reason:420};
+const candidateWidths = {action:214,contract_count:90,strike:92,expiry:116,dte:60,premium:160,roll_close_cost:124,roll_new_credit:128,roll_net_credit:168,incremental_exit_pnl:168,expected_value:140,expected_value_vs_current:160,exercise_result:116,no_exercise_result:136,upside_left:150,upside_foregone:196,exercise_probability:168,delta:96,liquidity:110,tradeability:124,quote_date:116,price_source:230,score:70,score_reason:420};
 function candidateTable(rows, status={}, tableKey=""){
   if (!rows || !rows.length) {
     const msg = status.message || "No actionable provider contract found for this ticker/action.";
@@ -1045,7 +1045,7 @@ function candidateTable(rows, status={}, tableKey=""){
     {key:"liquidity",label:"Liquidity"},
     {key:"tradeability",label:"Tradeability"},
     {key:"quote_date",label:"Quote date",format:fmtDate},
-    {key:"price_source",label:"Price source"},
+    {key:"price_source",label:"Price source",format:v=>`<span title="${safe(v)}">${safe(v)}</span>`},
     {key:"score",label:"Score",num:true},
     {key:"score_reason",label:"Score reason",format:v=>`<span title="${safe(v)}">${safe(v)}</span>`}
   ], {wide:true, compact:true, count:false, pin:["action","strike","expiry"], widths:candidateWidths});
