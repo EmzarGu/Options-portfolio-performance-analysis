@@ -211,7 +211,8 @@ def test_web_dashboard_uses_one_semantic_visual_system():
     assert "--band-below:var(--color-attention)" in DASHBOARD_HTML
     assert "--band-target:var(--color-on-target)" in DASHBOARD_HTML
     assert "--band-above:var(--color-info)" in DASHBOARD_HTML
-    assert 'Number(v) < 0 ? "risk-otm-text"' in DASHBOARD_HTML
+    # Moneyness text stays plain: the risk dot and the ITM edge carry the signal.
+    assert 'const moneynessCls = () => "neutral";' in DASHBOARD_HTML
     assert 'projected < 0 ? "bad" : projected < floor ? "warn" : projected <= target ? "good" : "blue"' in DASHBOARD_HTML
     assert 'columns.find(c => c.key === "ticker") || columns[0]' in DASHBOARD_HTML
     assert ".pill.low,.pill.blue" in DASHBOARD_HTML
@@ -227,12 +228,26 @@ def test_web_dashboard_uses_navy_design_system():
     # Figures use lifted text tones so they keep their contrast on navy cards.
     assert ".pos{color:var(--text-positive)}.neg{color:var(--text-negative)}" in DASHBOARD_HTML
     assert ".risk-row-clear" not in DASHBOARD_HTML
-    assert 'classes.includes("neg") ? " alert"' in DASHBOARD_HTML
+    # KPI tiles get a coloured edge only when the template asks for one (real risk).
+    assert 'function card(label, value, note="", klass="", edge="")' in DASHBOARD_HTML
+    assert ".card.edge-alert{" in DASHBOARD_HTML
+    # Tabular figures apply to numbers and tables, not to all text (hyphens stay tight).
+    assert 'font-feature-settings:"tnum" 1,"cv05" 1' not in DASHBOARD_HTML
     # Teal marks only the active tab and the main action, not the selected period.
     assert ".segmented button.active,.segmented a.active{color:var(--text);background:var(--color-surface-raised)" in DASHBOARD_HTML
     # Monthly chart: dashed floor and target lines with labels, no shaded bands.
     assert "rgba(126,224,146,.11)" not in DASHBOARD_HTML
-    assert "ctx.fillText(`Target ${fmtPct(opts.target)}`" in DASHBOARD_HTML
+    assert "chip(`Target ${fmtPct(opts.target)}`" in DASHBOARD_HTML
+    # Labels sit inside the plot, so the chart keeps the same width as its neighbour.
+    assert "padding: {right: 82}" not in DASHBOARD_HTML
+
+
+def test_web_dashboard_charts_line_up_side_by_side():
+    # Fixed axis room and HTML legends keep neighbouring plot areas aligned.
+    assert "function fitAxisHeight(scale){ scale.height = Math.max(scale.height, 44); }" in DASHBOARD_HTML
+    assert "function fitAxisWidth(scale){ scale.width = Math.max(scale.width, 60); }" in DASHBOARD_HTML
+    assert "footer = chartLegendHtml(config) + footer;" in DASHBOARD_HTML
+    assert "const range = sharedPnlRange(cohortRows, horizonRows);" in DASHBOARD_HTML
 
 
 def test_web_dashboard_layout_fits_phones_and_keeps_tabs_reachable():
@@ -285,9 +300,9 @@ def test_login_page_keeps_a_side_margin_on_phones():
 
 
 def test_web_dashboard_uses_shared_chart_palette():
-    assert 'backgroundColor: values.map(v => v >= 0 ? theme.positive : theme.negative)' in DASHBOARD_HTML
+    assert 'backgroundColor: values.map(v => v >= 0 ? theme.series : theme.negative)' in DASHBOARD_HTML
     assert 'value < 0 ? theme.negative : value < floor ? theme.attention : value <= target ? theme.onTarget : theme.info' in DASHBOARD_HTML
-    assert 'backgroundColor:theme.benchmark' in DASHBOARD_HTML
+    assert 'backgroundColor:theme.counterfactual' in DASHBOARD_HTML
 
 
 def test_web_dashboard_has_assignment_quality_renderer():
