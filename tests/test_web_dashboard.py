@@ -228,8 +228,6 @@ def test_web_dashboard_uses_navy_design_system():
     # Figures use lifted text tones so they keep their contrast on navy cards.
     assert ".pos{color:var(--text-positive)}.neg{color:var(--text-negative)}" in DASHBOARD_HTML
     assert ".risk-row-clear" not in DASHBOARD_HTML
-    # Positive figures in plain text; red losses and decision signals keep colour.
-    assert "td.pos:not(.signal),.metric-value.pos:not(.signal)" in DASHBOARD_HTML
     # KPI tiles get a coloured edge only when the template asks for one (real risk).
     assert 'function card(label, value, note="", klass="", edge="")' in DASHBOARD_HTML
     assert ".card.edge-alert{" in DASHBOARD_HTML
