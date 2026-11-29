@@ -237,9 +237,11 @@ def test_web_dashboard_uses_navy_design_system():
     assert ".segmented button.active,.segmented a.active{color:var(--text);background:var(--color-surface-raised)" in DASHBOARD_HTML
     # Monthly chart: dashed floor and target lines with labels, no shaded bands.
     assert "rgba(126,224,146,.11)" not in DASHBOARD_HTML
-    assert "chip(`Target ${fmtPct(opts.target)}`" in DASHBOARD_HTML
-    # Labels sit inside the plot, so the chart keeps the same width as its neighbour.
-    assert "padding: {right: 82}" not in DASHBOARD_HTML
+    assert "ctx.fillText(`Target ${fmtPct(opts.target)}`" in DASHBOARD_HTML
+    # Both monthly charts reserve the same label room, so their months line up.
+    assert DASHBOARD_HTML.count("options.layout = {padding: {right: monthlyLabelRoom()}};") == 2
+    # Negative figures use the minus sign, which has no gap under tabular figures.
+    assert 'const withMinus = (text) => String(text).replace(/^-/, "\u2212");' in DASHBOARD_HTML
 
 
 def test_web_dashboard_charts_line_up_side_by_side():

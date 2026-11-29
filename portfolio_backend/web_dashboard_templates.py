@@ -101,7 +101,7 @@ body{background:var(--color-bg);color:var(--text)}
 h2{font-size:21px;font-weight:650;letter-spacing:-.01em;margin:22px 0 10px}h3{font-size:16px;font-weight:600;margin:0 0 10px}.section{display:none}.section.active{display:block}.section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:20px 0 10px}.section-head h2{margin:0}.section-note{color:var(--muted);font-size:13px;margin-top:4px}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}.toolbar input,.toolbar select,.section-head select{background:var(--color-surface-muted);color:var(--text);border:1px solid var(--line2);border-radius:var(--radius-control);padding:9px 11px;min-height:38px}.toolbar input{min-width:260px}.toolbar .segmented{background:var(--color-surface-muted);border:1px solid var(--line2);border-radius:var(--radius-control);padding:3px}.toolbar .segmented button{padding:7px 10px}
 .table-card{position:relative;background:var(--panel3);border:1px solid var(--line2);border-radius:var(--radius-panel);overflow:hidden}.table-card.more-right::after{content:"\\203A";position:absolute;top:var(--cue-top,0);right:0;bottom:0;width:44px;display:grid;place-items:center;padding-left:14px;color:var(--text);font-size:22px;font-weight:700;background:linear-gradient(to right,transparent,var(--color-surface) 70%);pointer-events:none;z-index:6}.table-title{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:12px 14px 4px;background:transparent}.table-title strong{font-size:15px;font-weight:600}.table-title span{display:block;color:var(--muted);font-size:12px;margin-top:2px}
-.table-scroll{overflow:auto;max-height:620px;scrollbar-color:var(--color-border-strong) var(--color-surface-muted)}table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;min-width:820px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--color-row-line);vertical-align:middle;white-space:nowrap}tbody tr:hover td{background:color-mix(in srgb,var(--color-info) 6%,var(--color-surface))}th{position:sticky;top:0;z-index:3;background:var(--color-surface);color:var(--color-text-muted);font-size:12.5px;font-weight:500;border-bottom-color:var(--color-border-strong)}th.sortable{padding:0}th button{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;padding:8px 10px}th button:focus-visible{outline:2px solid var(--color-info);outline-offset:-2px}th[aria-sort]{color:var(--text);font-weight:600}.sort-arrow{display:inline-block;margin-left:5px;color:var(--accent);font-size:10px}td.num,th.num{text-align:right}td.pos,td.neg,td.blue,td.warn-text,td.risk-itm-text,td.risk-near-text,td.risk-otm-text{font-weight:500}th.sticky-col,td.sticky-col{position:sticky;left:0}th.sticky-col{z-index:5;background:var(--color-surface)}td.sticky-col{z-index:1;background:var(--color-surface)}tbody tr:hover td.sticky-col{background:color-mix(in srgb,var(--color-info) 6%,var(--color-surface))}th.pin-edge,td.pin-edge{border-right:1px solid transparent}.is-scrolled-x th.pin-edge,.is-scrolled-x td.pin-edge{border-right-color:var(--color-border-strong)}.small-table table{min-width:620px}.wide-table table{min-width:1120px}.compact-table table,.fit-table table{min-width:100%;table-layout:auto}.fixed-cols table{table-layout:fixed}.fixed-width table{table-layout:fixed;min-width:0}.fixed-width td,.fixed-width th{overflow:hidden;text-overflow:ellipsis}.fixed-width td.wrap{white-space:normal}.col-compact{width:1%;max-width:96px}.empty{padding:18px;color:var(--muted)}
+.table-scroll{overflow:auto;max-height:620px;scrollbar-color:var(--color-border-strong) var(--color-surface-muted)}table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;min-width:820px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--color-row-line);vertical-align:middle;white-space:nowrap}tbody tr:hover td{background:color-mix(in srgb,var(--color-info) 6%,var(--color-surface))}th{position:sticky;top:0;z-index:3;background:var(--color-surface);color:var(--color-text-muted);font-size:12.5px;font-weight:500;border-bottom-color:var(--color-border-strong)}th.sortable{padding:0}th button{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;padding:8px 10px}th button:focus-visible{outline:2px solid var(--color-info);outline-offset:-2px}th[aria-sort]{color:var(--text);font-weight:600}.sort-arrow{display:inline-block;margin-left:5px;color:var(--accent);font-size:10px}td.num,th.num{text-align:right}td.pos,td.neg,td.blue,td.warn-text,td.risk-itm-text,td.risk-near-text,td.risk-otm-text{font-weight:500}th.sticky-col,td.sticky-col{position:sticky;left:0}th.sticky-col{z-index:5;background:var(--color-surface)}td.sticky-col{z-index:1;background:var(--color-surface)}tbody tr:hover td.sticky-col{background:color-mix(in srgb,var(--color-info) 6%,var(--color-surface))}th.pin-edge,td.pin-edge{border-right:1px solid transparent}.is-scrolled-x th.pin-edge,.is-scrolled-x td.pin-edge{border-right-color:var(--color-border-strong)}.small-table table{min-width:620px}.wide-table table{min-width:1120px}.compact-table table,.fit-table table{min-width:100%;table-layout:auto}.fixed-cols table{table-layout:fixed}.fixed-width table{table-layout:fixed;min-width:0}.fixed-width td,.fixed-width th{overflow:hidden;text-overflow:ellipsis}.col-compact{width:1%;max-width:96px}.empty{padding:18px;color:var(--muted)}
 .risk-row-itm td:first-child{box-shadow:inset 4px 0 0 var(--risk-itm)}.risk-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}.dot-bad{background:var(--risk-itm)}.dot-warn{background:var(--risk-near)}.dot-good,.dot-blue{background:var(--risk-otm)}
 .float-head{position:fixed;z-index:35;overflow:hidden;background:var(--color-surface);border-bottom:1px solid var(--color-border-strong);box-shadow:0 8px 16px rgba(0,0,0,.4)}.float-head[hidden]{display:none}.float-head table{min-width:0;width:auto;table-layout:fixed}.float-head th{position:relative;border-bottom:0}
 .risk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}.risk-card{background:var(--panel3);border:1px solid var(--line2);border-radius:var(--radius-panel);padding:12px}.risk-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.risk-title{font-weight:650}.risk-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-top:8px;color:var(--muted);font-size:12px}.pill{display:inline-flex;align-items:center;justify-content:flex-start;gap:6px;flex:0 0 auto;max-width:150px;min-height:22px;line-height:1.05;font-size:12px;border-radius:var(--radius-control);padding:3px 0;background:transparent;color:var(--color-text-2);font-weight:500;white-space:nowrap}.pill::before{content:"";width:8px;height:8px;border-radius:50%;flex:0 0 auto;background:var(--marker,var(--color-text-muted))}.pill.high,.pill.bad{--marker:var(--color-negative);color:var(--text-negative);font-weight:600}.pill.medium,.pill.warn{--marker:var(--color-attention)}.pill.low,.pill.blue{--marker:var(--color-info)}.pill.good{--marker:var(--color-positive)}
@@ -228,20 +228,22 @@ let chartInstances = [];
 const $ = (id) => document.getElementById(id);
 const safe = (v) => String(v ?? "n/a").replace(/[&<>"']/g, (ch) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;","'":"&#39;"}[ch]));
 const numeric = (v) => v === null || v === undefined || v === "" || Number.isNaN(Number(v)) ? null : Number(v);
+// Negative figures use the minus sign (U+2212): a hyphen gets a gap when figures are tabular.
+const withMinus = (text) => String(text).replace(/^-/, "\u2212");
 const fmtMoney = (v, digits=0) => {
   const places = Number.isInteger(digits) ? digits : 0;
-  return numeric(v) === null ? "n/a" : new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",minimumFractionDigits:places,maximumFractionDigits:places}).format(Number(v));
+  return numeric(v) === null ? "n/a" : withMinus(new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",minimumFractionDigits:places,maximumFractionDigits:places}).format(Number(v)));
 };
 const fmtCompactMoney = (v) => {
   if (numeric(v) === null) return "n/a";
   const n = Number(v);
-  const sign = n < 0 ? "-" : "";
+  const sign = n < 0 ? "\u2212" : "";
   const abs = Math.abs(n);
   if (abs >= 1000000) return `${sign}$${(abs/1000000).toFixed(1).replace(/\\.0$/,"")}m`;
   if (abs >= 1000) return `${sign}$${(abs/1000).toFixed(abs >= 10000 ? 0 : 1).replace(/\\.0$/,"")}k`;
   return `${sign}$${abs.toFixed(0)}`;
 };
-const fmtPct = (v) => numeric(v) === null ? "n/a" : new Intl.NumberFormat("en-US",{style:"percent",minimumFractionDigits:1,maximumFractionDigits:1}).format(Number(v));
+const fmtPct = (v) => numeric(v) === null ? "n/a" : withMinus(new Intl.NumberFormat("en-US",{style:"percent",minimumFractionDigits:1,maximumFractionDigits:1}).format(Number(v)));
 const fmtPctNumber = (v) => numeric(v) === null ? "" : (Number(v) * 100).toFixed(2).replace(/\\.?0+$/,"");
 const fmtNum = (v) => numeric(v) === null ? "n/a" : new Intl.NumberFormat("en-US",{maximumFractionDigits:0}).format(Number(v));
 const fmtDec = (v,d=2) => numeric(v) === null ? "n/a" : Number(v).toFixed(d);
@@ -705,6 +707,7 @@ function monthlyPnlBarChart(title, rows){
   const labels = clean.map(r => dateLabel(r.month || r.Date));
   const values = clean.map(r => displayMonthPnl(r) || 0);
   const options = chartCommonOptions(fmtCompactMoney);
+  options.layout = {padding: {right: monthlyLabelRoom()}};
   options.plugins.legend.display = false;
   options.scales.x.offset = true;
   options.scales.x.ticks.autoSkip = labels.length > 7;
@@ -727,6 +730,8 @@ function monthlyPnlBarChart(title, rows){
     options
   });
 }
+// Room right of the monthly charts for the Target and Floor labels; both monthly charts reserve it so they line up.
+function monthlyLabelRoom(){ return window.innerWidth >= 760 ? 82 : 0; }
 function monthlyReturnTargetChart(title, rows){
   const clean=(rows || []).filter(r=>displayMonthReturn(r)!==null);
   if (!clean.length) return `<div class="chart-card"><div class="chart-title"><strong>${safe(title)}</strong></div><div class="empty">Chart unavailable for the selected range.</div></div>`;
@@ -783,18 +788,12 @@ function monthlyReturnTargetChart(title, rows){
       ctx.font = '600 12px "Inter Variable", Inter, -apple-system, sans-serif';
       ctx.textAlign = "right";
       ctx.textBaseline = "middle";
-      const chip = (text, color, y) => {
-        const w = ctx.measureText(text).width + 10;
-        const x = chartArea.right - 2;
-        ctx.fillStyle = cssColor("--color-surface", "#101a29");
-        ctx.globalAlpha = 0.92;
-        ctx.fillRect(x - w, y - 8, w, 16);
-        ctx.globalAlpha = 1;
-        ctx.fillStyle = color;
-        ctx.fillText(text, x - 5, y);
-      };
-      chip(`Target ${fmtPct(opts.target)}`, theme.info, scales.y.getPixelForValue(opts.target) - 10);
-      chip(`Floor ${fmtPct(opts.floor)}`, theme.attention, scales.y.getPixelForValue(opts.floor) + 10);
+      if (!opts.labels) { ctx.restore(); return; }
+      ctx.textAlign = "left";
+      ctx.fillStyle = theme.info;
+      ctx.fillText(`Target ${fmtPct(opts.target)}`, chartArea.right + 8, scales.y.getPixelForValue(opts.target) - 7);
+      ctx.fillStyle = theme.attention;
+      ctx.fillText(`Floor ${fmtPct(opts.floor)}`, chartArea.right + 8, scales.y.getPixelForValue(opts.floor) + 7);
       ctx.restore();
     }
   };
@@ -802,9 +801,12 @@ function monthlyReturnTargetChart(title, rows){
   options.scales.x.offset = true;
   options.scales.x.ticks.autoSkip = labels.length > 7;
   options.scales.x.ticks.maxTicksLimit = 7;
-  options.plugins.targetBands = {floor, target};
+  const sideLabels = monthlyLabelRoom() > 0;
+  options.plugins.targetBands = {floor, target, labels: sideLabels};
+  options.layout = {padding: {right: monthlyLabelRoom()}};
   options.plugins.legend.display = false;
-  const footer = `<div class="chart-legend"><span><i style="background:var(--band-negative)"></i>Negative</span><span><i style="background:var(--band-below)"></i>0-${safe(fmtPct(floor))}</span><span><i style="background:var(--band-target)"></i>On target ${safe(fmtPct(floor))}-${safe(fmtPct(target))}</span><span><i style="background:var(--band-above)"></i>Above target</span></div>`;
+  const lineKeys = sideLabels ? "" : `<span><i class="line dashed" style="color:var(--color-info)"></i>Target ${safe(fmtPct(target))}</span><span><i class="line dashed" style="color:var(--color-attention)"></i>Floor ${safe(fmtPct(floor))}</span>`;
+  const footer = `<div class="chart-legend">${lineKeys}<span><i style="background:var(--band-negative)"></i>Negative</span><span><i style="background:var(--band-below)"></i>0-${safe(fmtPct(floor))}</span><span><i style="background:var(--band-target)"></i>On target ${safe(fmtPct(floor))}-${safe(fmtPct(target))}</span><span><i style="background:var(--band-above)"></i>Above target</span></div>`;
   return chartRegister(title, appState.range, {
     type: "bar",
     data: {
@@ -1005,7 +1007,7 @@ function currentCandidateState(s){
   const open = (s.open_options || []).map(o=>`${safe(o.type)} ${fmtMoney(o.strike,2)} ${fmtDate(o.expiry)}${numeric(o.dte)!==null?` / ${safe(o.dte)} DTE`:""}`).join(" · ");
   return `<div class="state-title">Current state</div><div class="state-grid">
     ${mini("Current", fmtMoney(s.current_price,2))}
-    ${mini("Assigned", `${fmtNum(s.assigned_shares || 0)} shares${s.assignment_date ? ` · ${fmtDate(s.assignment_date)}` : ""}`)}
+    ${mini("Assigned", `${fmtNum(s.assigned_shares || 0)} shares${s.assignment_date ? ` · ${fmtDate(s.assignment_date)}` : ""}`, "", true)}
     ${mini("Cost basis", fmtMoney(s.cost_basis,2))}
     ${mini("Realized", fmtMoney(s.realized_pnl), cls(s.realized_pnl))}
     ${mini("Unrealized", fmtMoney(s.current_unrealized), cls(s.current_unrealized))}
@@ -1013,7 +1015,7 @@ function currentCandidateState(s){
     ${mini("Open options", open || `${fmtNum(s.open_contracts || 0)} contracts`, "", true)}
   </div>`;
 }
-const candidateWidths = {action:170,contract_count:90,strike:92,expiry:104,dte:60,premium:160,roll_close_cost:124,roll_new_credit:128,roll_net_credit:168,incremental_exit_pnl:168,expected_value:140,expected_value_vs_current:160,exercise_result:116,no_exercise_result:136,upside_left:150,upside_foregone:196,exercise_probability:168,delta:96,liquidity:110,tradeability:124,quote_date:104,price_source:130,score:70,score_reason:380};
+const candidateWidths = {action:214,contract_count:90,strike:92,expiry:116,dte:60,premium:160,roll_close_cost:124,roll_new_credit:128,roll_net_credit:168,incremental_exit_pnl:168,expected_value:140,expected_value_vs_current:160,exercise_result:116,no_exercise_result:136,upside_left:150,upside_foregone:196,exercise_probability:168,delta:96,liquidity:110,tradeability:124,quote_date:116,price_source:170,score:70,score_reason:420};
 function candidateTable(rows, status={}, tableKey=""){
   if (!rows || !rows.length) {
     const msg = status.message || "No actionable provider contract found for this ticker/action.";
@@ -1045,7 +1047,7 @@ function candidateTable(rows, status={}, tableKey=""){
     {key:"quote_date",label:"Quote date",format:fmtDate},
     {key:"price_source",label:"Price source"},
     {key:"score",label:"Score",num:true},
-    {key:"score_reason",label:"Score reason",cellClass:"wrap"}
+    {key:"score_reason",label:"Score reason",format:v=>`<span title="${safe(v)}">${safe(v)}</span>`}
   ], {wide:true, compact:true, count:false, pin:["action","strike","expiry"], widths:candidateWidths});
 }
 function candidateCard(row){
@@ -1061,17 +1063,20 @@ function decisionStrikeQuality(){
   const s = decisionData().strike_quality || {};
   const putRows = (s.put_entry_quality || {}).bucket_summary || [];
   const callRows = (s.call_exit_quality || {}).bucket_summary || [];
+  const qualityValues = [...putRows, ...callRows].map(r => numeric(r.lifecycle_pnl) || 0);
+  const qualityRange = {min: Math.min(0, ...qualityValues), max: Math.max(0, ...qualityValues)};
   return `<div class="grid two-even">
-    ${strikeQualityChart("Put Entry Quality", putRows)}
-    ${strikeQualityChart("Call / Exit Quality", callRows)}
+    ${strikeQualityChart("Put Entry Quality", putRows, qualityRange)}
+    ${strikeQualityChart("Call / Exit Quality", callRows, qualityRange)}
   </div><div style="height:12px"></div><div class="grid">
     ${strikeQualityTable("Put risk bucket lifecycle", putRows)}
     ${strikeQualityTable("Call risk bucket lifecycle", callRows)}
   </div>`;
 }
-function strikeQualityChart(title, rows, color=theme.series){
+function strikeQualityChart(title, rows, range=null, color=theme.series){
   const options = chartCommonOptions(fmtCompactMoney);
   options.plugins.legend.display = false;
+  if (range) { options.scales.y.suggestedMin = range.min; options.scales.y.suggestedMax = range.max; }
   return chartRegister(title, "Lifecycle P&L by risk bucket", {
     type:"bar",
     data:{labels:(rows || []).map(r=>r.bucket),datasets:[{label:"Lifecycle P&L",data:(rows || []).map(r=>numeric(r.lifecycle_pnl)===null?null:r.lifecycle_pnl),backgroundColor:(rows || []).map(r=>(numeric(r.lifecycle_pnl)||0)>=0?color:theme.negative),borderWidth:0,borderRadius:4}]},
@@ -1420,14 +1425,13 @@ function assignmentTickerDeltaChart(rows){
 function sharedPnlRange(...groups){
   const values = groups.flat().flatMap(r => [r.actual_total_pnl, r.counterfactual_total_pnl, r.delta_actual_minus_hold].map(v => numeric(v) || 0));
   if (!values.length) return null;
-  const pad = (Math.max(...values) - Math.min(...values)) * 0.06 || 1;
-  return {min: Math.min(0, Math.min(...values) - pad), max: Math.max(0, Math.max(...values) + pad)};
+  return {min: Math.min(0, ...values), max: Math.max(0, ...values)};
 }
 function assignmentCohortChart(rows, range=null){
   if (!rows.length) return `<div class="chart-card"><div class="chart-title"><strong>Assignment Cohorts</strong></div><div class="empty">Chart unavailable.</div></div>`;
   const labels = rows.map(r => String(r.assignment_year));
   const options = chartCommonOptions(fmtCompactMoney);
-  if (range) { options.scales.y.min = range.min; options.scales.y.max = range.max; }
+  if (range) { options.scales.y.suggestedMin = range.min; options.scales.y.suggestedMax = range.max; }
   return chartRegister("Assignment Cohorts", "selected horizon, grouped by assignment year", {
     type: "bar",
     data: {labels, datasets: [
@@ -1442,7 +1446,7 @@ function assignmentHorizonChart(rows, range=null){
   if (!rows.length) return `<div class="chart-card"><div class="chart-title"><strong>Hold Exit Horizon</strong></div><div class="empty">Chart unavailable.</div></div>`;
   const labels = rows.map(r => r.label === "To current" ? "Current" : r.label);
   const options = chartCommonOptions(fmtCompactMoney);
-  if (range) { options.scales.y.min = range.min; options.scales.y.max = range.max; }
+  if (range) { options.scales.y.suggestedMin = range.min; options.scales.y.suggestedMax = range.max; }
   return chartRegister("Hold Exit Horizon", "same cohort filter; fixed windows require price history", {
     type: "bar",
     data: {labels, datasets: [
@@ -1621,15 +1625,19 @@ function expectancyTrendChart(){
   const datasets = cats.map((cat, i) => {
     const byYear = new Map(clean.filter(r => String(r.Category) === cat).map(r => [String(r.Year), numeric(r["Win rate"])]));
     const lead = /option/i.test(cat);
-    const quiet = ["#9aa6b8", "#7c8aa1", "#66748c"];
-    const color = lead ? theme.accent : quiet[i % quiet.length];
+    const style = lead ? {color: theme.accent, dash: []}
+      : /chain/i.test(cat) ? {color: theme.info, dash: []}
+      : /stock/i.test(cat) ? {color: "#8d9bb2", dash: [6, 4]}
+      : {color: "#b8c4d6", dash: [2, 3]};
+    const color = style.color;
     return {
       label: cat,
       data: years.map(year => byYear.has(year) ? byYear.get(year) : null),
       borderColor: color,
       backgroundColor: color,
       borderWidth: lead ? 2.5 : 1.5,
-      borderDash: /stock/i.test(cat) ? [6, 4] : [],
+      borderDash: style.dash,
+      clip: 6,
       pointRadius: lead ? 3 : 2.5,
       pointHoverRadius: 5,
       tension: 0,
@@ -1640,9 +1648,9 @@ function expectancyTrendChart(){
   const options = chartCommonOptions(fmtPct);
   options.scales.x.ticks.autoSkip = false;
   options.scales.y.min = 0;
-  options.scales.y.max = 1.05;
+  options.scales.y.max = 1;
   options.scales.y.ticks.stepSize = 0.25;
-  options.scales.y.ticks.callback = (value) => value > 1.0001 ? "" : fmtPct(value);
+  options.layout = {padding: {top: 8}};
   return chartRegister("Win Rate by Year", "percentage of profitable trades", {type: "line", data: {labels: years, datasets}, options});
 }
 function renderPerformance(){
