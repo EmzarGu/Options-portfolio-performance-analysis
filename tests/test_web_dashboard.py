@@ -220,7 +220,7 @@ def test_web_dashboard_uses_one_semantic_visual_system():
 
 def test_web_dashboard_uses_navy_design_system():
     # Design system (Nov 2026): navy layered surfaces, Inter, only risk rows tinted.
-    assert "--color-surface:#152238" in DASHBOARD_HTML
+    assert "--color-surface:#101a29" in DASHBOARD_HTML
     assert "--radius-panel:12px" in DASHBOARD_HTML
     assert "@fontsource-variable/inter@5.2.8" in DASHBOARD_HTML
     assert "font:15px/1.45 var(--font-sans)" in DASHBOARD_HTML
