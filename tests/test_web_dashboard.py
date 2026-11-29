@@ -209,13 +209,30 @@ def test_web_dashboard_keeps_backend_rebased_benchmark_growth_series():
 def test_web_dashboard_uses_one_semantic_visual_system():
     assert "--band-negative:var(--color-negative)" in DASHBOARD_HTML
     assert "--band-below:var(--color-attention)" in DASHBOARD_HTML
-    assert "--band-target:var(--color-positive)" in DASHBOARD_HTML
+    assert "--band-target:var(--color-on-target)" in DASHBOARD_HTML
     assert "--band-above:var(--color-info)" in DASHBOARD_HTML
     assert 'Number(v) < 0 ? "risk-otm-text"' in DASHBOARD_HTML
     assert 'projected < 0 ? "bad" : projected < floor ? "warn" : projected <= target ? "good" : "blue"' in DASHBOARD_HTML
     assert 'columns.find(c => c.key === "ticker") || columns[0]' in DASHBOARD_HTML
     assert ".pill.low,.pill.blue" in DASHBOARD_HTML
     assert "border-radius:var(--radius-control)" in DASHBOARD_HTML
+
+
+def test_web_dashboard_uses_navy_design_system():
+    # Design system (Nov 2026): navy layered surfaces, Inter, only risk rows tinted.
+    assert "--color-surface:#152238" in DASHBOARD_HTML
+    assert "--radius-panel:12px" in DASHBOARD_HTML
+    assert "@fontsource-variable/inter@5.2.8" in DASHBOARD_HTML
+    assert "font:15px/1.45 var(--font-sans)" in DASHBOARD_HTML
+    # Figures use lifted text tones so they keep their contrast on navy cards.
+    assert ".pos{color:var(--text-positive)}.neg{color:var(--text-negative)}" in DASHBOARD_HTML
+    assert ".risk-row-clear" not in DASHBOARD_HTML
+    assert 'classes.includes("neg") ? " alert"' in DASHBOARD_HTML
+    # Teal marks only the active tab and the main action, not the selected period.
+    assert ".segmented button.active,.segmented a.active{color:var(--text);background:var(--color-surface-raised)" in DASHBOARD_HTML
+    # Monthly chart: dashed floor and target lines with labels, no shaded bands.
+    assert "rgba(126,224,146,.11)" not in DASHBOARD_HTML
+    assert "ctx.fillText(`Target ${fmtPct(opts.target)}`" in DASHBOARD_HTML
 
 
 def test_web_dashboard_layout_fits_phones_and_keeps_tabs_reachable():
@@ -269,7 +286,7 @@ def test_login_page_keeps_a_side_margin_on_phones():
 
 def test_web_dashboard_uses_shared_chart_palette():
     assert 'backgroundColor: values.map(v => v >= 0 ? theme.positive : theme.negative)' in DASHBOARD_HTML
-    assert 'value < 0 ? theme.negative : value < floor ? theme.attention : value <= target ? theme.positive : theme.info' in DASHBOARD_HTML
+    assert 'value < 0 ? theme.negative : value < floor ? theme.attention : value <= target ? theme.onTarget : theme.info' in DASHBOARD_HTML
     assert 'backgroundColor:theme.benchmark' in DASHBOARD_HTML
 
 
