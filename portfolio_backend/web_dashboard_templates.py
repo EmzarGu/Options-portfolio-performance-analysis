@@ -20,12 +20,12 @@ async function readDecisionLabResponse(response){
 """
 
 BASE_CSS = """
-:root{color-scheme:dark;--color-bg:#080c0f;--color-surface:#10161a;--color-surface-raised:#11191c;--color-surface-muted:#0d1417;--color-border:#26383b;--color-border-strong:#365257;--color-text:#eef7ef;--color-text-muted:#aab7ad;--color-accent:#45d2c5;--color-positive:#7ee092;--color-negative:#ff6f78;--color-attention:#f6c25b;--color-info:#7aa7ff;--color-neutral:#aab7ad;--color-benchmark:#b8c2cc;--band-negative:var(--color-negative);--band-below:var(--color-attention);--band-target:var(--color-positive);--band-above:var(--color-info);--risk-itm:var(--color-negative);--risk-near:var(--color-attention);--risk-otm:var(--color-info);--priority-high:var(--color-negative);--priority-medium:var(--color-attention);--priority-low:var(--color-info);--status-current:var(--color-accent);--radius-control:6px;--radius-panel:8px;--bg:var(--color-bg);--panel:var(--color-surface);--panel2:var(--color-surface-raised);--line:var(--color-border);--muted:var(--color-text-muted);--text:var(--color-text);--accent:var(--color-accent);--accent2:var(--color-positive);--warn:var(--color-attention);--bad:var(--color-negative);--good:var(--color-positive);--shadow:0 12px 40px rgba(0,0,0,.24)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-a{color:var(--accent)}button,input{font:inherit}.login{max-width:520px;margin:14vh auto;padding:32px;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow)}
-.login h1{margin:0 0 8px;font-size:32px}.login p{color:var(--muted)}.login input{width:100%;padding:13px 14px;background:#0c120f;color:var(--text);border:1px solid var(--line);border-radius:8px;margin:12px 0}
-.login button,.primary{background:var(--accent);color:#06201b;border:0;border-radius:var(--radius-control);padding:12px 16px;font-weight:750;cursor:pointer}.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:var(--radius-control);padding:10px 13px;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--color-info);outline-offset:2px}button:disabled{opacity:.55;cursor:not-allowed}
-.signin-block{margin:18px 0}.google-login-button{display:inline-flex;align-items:center;gap:12px;background:#fff;color:#202124;border:1px solid #dadce0;border-radius:4px;padding:10px 16px;font-weight:700;text-decoration:none;box-shadow:0 1px 2px rgba(0,0,0,.18)}.google-login-icon{display:inline-grid;place-items:center;width:20px;height:20px;font-weight:900;color:#4285f4}.fallback-login{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}.fallback-login summary{cursor:pointer;color:var(--muted);font-weight:750}.auth-user{color:var(--muted);font-size:13px;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:root{color-scheme:dark;--color-bg:#020509;--color-surface:#101a29;--color-surface-raised:#182539;--color-surface-muted:#080e18;--color-border:#26374f;--color-border-strong:#364b6b;--color-row-line:#1c2a3e;--color-text:#edf3fb;--color-text-2:#c3cfe0;--color-text-muted:#b8c4d6;--color-accent:#45d2c5;--color-positive:#7ee092;--color-negative:#ff6f78;--color-attention:#f6c25b;--color-info:#7aa7ff;--color-neutral:#b8c4d6;--color-on-target:#5c7396;--text-positive:#94eca6;--text-negative:#ff8a92;--text-info:#94b9ff;--color-benchmark:#b8c2cc;--color-series:#7f93b5;--color-counterfactual:#5d6b80;--band-negative:var(--color-negative);--band-below:var(--color-attention);--band-target:var(--color-on-target);--band-above:var(--color-info);--risk-itm:var(--color-negative);--risk-near:var(--color-attention);--risk-otm:var(--color-info);--priority-high:var(--color-negative);--priority-medium:var(--color-attention);--priority-low:var(--color-info);--status-current:var(--color-accent);--radius-control:8px;--radius-panel:12px;--card-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 12px 30px rgba(0,0,0,.7);--font-sans:"Inter Variable","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--bg:var(--color-bg);--panel:var(--color-surface);--panel2:var(--color-surface-raised);--line:var(--color-border);--muted:var(--color-text-muted);--text:var(--color-text);--accent:var(--color-accent);--accent2:var(--color-positive);--warn:var(--color-attention);--bad:var(--color-negative);--good:var(--color-positive);--shadow:var(--card-shadow)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 var(--font-sans);font-feature-settings:"cv05" 1}
+a{color:var(--accent)}button,input{font:inherit}.login{max-width:520px;margin:14vh auto;padding:32px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-panel);box-shadow:var(--shadow)}
+.login h1{margin:0 0 8px;font-size:32px;font-weight:650;letter-spacing:-.02em}.login p{color:var(--muted)}.login input{width:100%;padding:13px 14px;background:var(--color-surface-muted);color:var(--text);border:1px solid var(--line);border-radius:var(--radius-control);margin:12px 0}
+.login button,.primary{background:var(--accent);color:#06201b;border:0;border-radius:var(--radius-control);padding:12px 16px;font-weight:600;cursor:pointer}.secondary{background:transparent;border:1px solid var(--color-border-strong);color:var(--text);border-radius:var(--radius-control);padding:10px 13px;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--color-info);outline-offset:2px}button:disabled{opacity:.55;cursor:not-allowed}
+.signin-block{margin:18px 0}.google-login-button{display:inline-flex;align-items:center;gap:12px;background:#fff;color:#202124;border:1px solid #dadce0;border-radius:4px;padding:10px 16px;font-weight:700;text-decoration:none;box-shadow:0 1px 2px rgba(0,0,0,.18)}.google-login-icon{display:inline-grid;place-items:center;width:20px;height:20px;font-weight:900;color:#4285f4}.fallback-login{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}.fallback-login summary{cursor:pointer;color:var(--muted);font-weight:600}.auth-user{color:var(--muted);font-size:13px;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .error{color:var(--bad);font-weight:700}.error-panel{border-color:#5d2a2d;background:#211113}
 input::placeholder{color:var(--muted);opacity:1}
 @media(max-width:560px){.login{margin:8vh 16px;padding:24px}.login h1{font-size:28px}}
@@ -33,7 +33,7 @@ input::placeholder{color:var(--muted);opacity:1}
 
 GOOGLE_REDIRECT_CALLBACK_HTML = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Options ROI</title><style>__BASE_CSS__</style></head>
+<title>Options ROI</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.2.8/index.css"><style>__BASE_CSS__</style></head>
 <body><main class="login"><h1>Signing in</h1><p>Completing Google sign-in...</p><p class="error" id="error"></p></main>
 <script>
 (async () => {
@@ -65,7 +65,7 @@ GOOGLE_REDIRECT_CALLBACK_HTML = """<!doctype html>
 </script></body></html>""".replace("__BASE_CSS__", BASE_CSS)
 
 LOGIN_TEMPLATE = """<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Options ROI</title><style>__BASE_CSS__</style></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Options ROI</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.2.8/index.css"><style>__BASE_CSS__</style></head>
 <body><main class="login"><h1>Options ROI Dashboard</h1><p>Sign in with your allowed Google account. This browser will stay signed in.</p>
 <p class="error">__ERROR__</p>__GOOGLE_SIGNIN__
 __FALLBACK_LOGIN__</main></body></html>"""
@@ -76,41 +76,42 @@ DASHBOARD_HTML = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Options ROI Dashboard</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.2.8/index.css">
 <style>
 __BASE_CSS__
 :root{--bg2:var(--color-bg);--panel3:var(--color-surface);--panel4:var(--color-surface-raised);--line2:var(--color-border);--blue:var(--color-info);--amber:var(--color-attention);--red:var(--color-negative);--green:var(--color-positive);--teal:var(--color-accent)}
 body{background:var(--color-bg);color:var(--text)}
-.topbar{position:sticky;top:0;z-index:40;background:rgba(8,12,15,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line2)}.topbar.tabs-pinned{background:var(--color-bg)}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(2,5,9,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line2)}.topbar.tabs-pinned{background:var(--color-bg)}
 .topbar-inner{position:relative;max-width:1420px;margin:0 auto;padding:9px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between}
-.brand{font-size:18px;font-weight:850;letter-spacing:.01em;white-space:nowrap}.brand small{display:block;color:var(--muted);font-size:12px;font-weight:650;margin-top:-2px}
-.nav{display:flex;gap:1px;flex:1;justify-content:flex-start;min-width:0;overflow:auto;scrollbar-width:none;border-left:1px solid var(--line2);padding-left:12px}.nav::-webkit-scrollbar{display:none}.nav button{background:transparent;color:var(--muted);border:0;border-bottom:2px solid transparent;border-radius:0;padding:9px 5px 7px;cursor:pointer;font-weight:750;white-space:nowrap}.nav button.active{color:var(--text);border-bottom-color:var(--accent)}
+.brand{font-size:18px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}.brand small{display:block;color:var(--muted);font-size:12px;font-weight:500;margin-top:-2px}
+.nav{display:flex;gap:1px;flex:1;justify-content:flex-start;min-width:0;overflow:auto;scrollbar-width:none;border-left:1px solid var(--line2);padding-left:12px}.nav::-webkit-scrollbar{display:none}.nav button{background:transparent;color:var(--muted);border:0;border-bottom:2px solid transparent;border-radius:0;padding:9px 5px 7px;cursor:pointer;font-weight:500;white-space:nowrap}.nav button.active{color:var(--text);font-weight:600;border-bottom-color:var(--accent)}
 .topbar-inner.nav-own-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}.nav-own-row .nav{grid-column:1/-1;grid-row:2;width:100%;justify-content:flex-start}.nav-own-row .nav button{padding:8px}
 .nav-more-right .nav{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 52px),transparent calc(100% - 14px));mask-image:linear-gradient(to right,#000 calc(100% - 52px),transparent calc(100% - 14px))}.nav-more-left .nav{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 52px),transparent calc(100% - 14px));mask-image:linear-gradient(to left,#000 calc(100% - 52px),transparent calc(100% - 14px))}.nav-more-left.nav-more-right .nav{-webkit-mask-image:linear-gradient(to right,transparent 14px,#000 52px,#000 calc(100% - 52px),transparent calc(100% - 14px));mask-image:linear-gradient(to right,transparent 14px,#000 52px,#000 calc(100% - 52px),transparent calc(100% - 14px))}
 .nav-more-right::after,.nav-more-left::before{position:absolute;bottom:9px;height:38px;width:16px;display:grid;place-items:center;color:var(--text);font-size:20px;font-weight:800;line-height:1;pointer-events:none}.nav-more-right::after{content:"\\203A";right:4px}.nav-more-left::before{content:"\\2039";left:4px}
-.segmented button,.segmented a{background:transparent;color:var(--muted);border:1px solid transparent;border-radius:8px;padding:8px 10px;cursor:pointer;font-weight:750;white-space:nowrap}.segmented button.active,.segmented a.active{color:#061a18;background:var(--accent);border-color:transparent}
+.segmented button,.segmented a{background:transparent;color:var(--muted);border:1px solid transparent;border-radius:var(--radius-control);padding:8px 10px;cursor:pointer;font-weight:500;white-space:nowrap}.segmented button.active,.segmented a.active{color:var(--text);background:var(--color-surface-raised);border-color:var(--color-border-strong);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.4)}
 .actions{display:flex;gap:6px;align-items:center;flex:0 0 auto;border-left:1px solid var(--line2);padding-left:12px}.actions form{margin:0}.actions .primary,.actions .secondary{padding:9px 9px}.actions button[disabled]{opacity:.72;cursor:wait}.auth-user{display:none;color:var(--muted);font-size:12px;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .shell{max-width:1420px;margin:0 auto;padding:22px 18px 64px}.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:end;margin:4px 0 16px}
-.hero h1{font-size:34px;line-height:1.05;margin:0 0 8px}.sub{color:var(--muted);font-size:14px}.status-strip{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
-.badge{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--color-surface-raised);border-radius:var(--radius-control);padding:5px 9px;color:var(--muted);font-size:12px;font-weight:750;white-space:nowrap}.badge.good{color:#c6f6ce;border-color:#2f6941}.badge.warn{color:#ffe3a3;border-color:#73551d}.badge.bad{color:#ffc0c5;border-color:#70303b}.badge.blue{color:#cfe0ff;border-color:#355189}
-.basis-control{display:flex;justify-content:flex-end;margin-top:8px}.basis-control .segmented{border:1px solid var(--line2);border-radius:8px;padding:4px;background:#0d1417}.basis-control a,.range-panel a{display:inline-flex;align-items:center;text-decoration:none}
-.control-label{color:var(--muted);font-size:12px;text-transform:uppercase;font-weight:800;letter-spacing:.06em}.segmented{display:flex;gap:4px;flex-wrap:wrap}.range-panel{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding:10px 12px;background:#0d1417;border:1px solid var(--line2);border-radius:8px}.range-panel .segmented button{padding:7px 10px}
-.grid{display:grid;gap:12px}.grid>*{min-width:0}.metrics{grid-template-columns:repeat(4,minmax(180px,1fr))}.two{grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr)}.two-even{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.card,.panel{background:var(--panel3);border:1px solid var(--line2);border-radius:var(--radius-panel);box-shadow:0 10px 28px rgba(0,0,0,.18)}.card{padding:14px}.panel{padding:16px}
-.metric-label{color:var(--muted);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}.metric-value{font-size:25px;font-weight:900;margin-top:5px;line-height:1.08}.metric-note{color:var(--muted);font-size:12px;margin-top:5px}.pos{color:var(--color-positive)}.neg{color:var(--color-negative)}.neutral{color:var(--color-neutral)}.muted{color:var(--muted)}.warn-text{color:var(--color-attention)}.blue,.risk-otm-text{color:var(--color-info)}.risk-near-text{color:var(--color-attention)}.risk-itm-text{color:var(--color-negative)}.mono{font-variant-numeric:tabular-nums}
-h2{font-size:21px;margin:22px 0 10px}h3{font-size:16px;margin:0 0 10px}.section{display:none}.section.active{display:block}.section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:20px 0 10px}.section-head h2{margin:0}.section-note{color:var(--muted);font-size:13px;margin-top:4px}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}.toolbar input,.toolbar select,.section-head select{background:#0b1113;color:var(--text);border:1px solid var(--line2);border-radius:8px;padding:9px 11px;min-height:38px}.toolbar input{min-width:260px}.toolbar .segmented button{padding:7px 10px}
-.table-card{background:var(--panel3);border:1px solid var(--line2);border-radius:var(--radius-panel);overflow:hidden}.table-title{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:12px 14px;border-bottom:1px solid var(--line2);background:var(--color-surface-raised)}.table-title strong{font-size:15px}.table-title span{display:block;color:var(--muted);font-size:12px;margin-top:2px}
-.table-scroll{overflow:auto;max-height:620px;scrollbar-color:var(--color-border-strong) var(--color-surface-muted)}table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;min-width:820px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #213034;vertical-align:middle;white-space:nowrap}tbody tr:nth-child(even) td{background:rgba(255,255,255,.012)}tbody tr:hover td{background:rgba(122,167,255,.055)}th{position:sticky;top:0;z-index:3;background:#0f171a;color:#c4d0cc;font-size:12px;text-transform:uppercase;letter-spacing:.04em}th.sortable{padding:0}th button{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;padding:8px 10px}th button:focus-visible{outline:2px solid var(--color-info);outline-offset:-2px}th[aria-sort]{color:var(--text)}.sort-arrow{display:inline-block;margin-left:5px;color:var(--accent);font-size:10px}td.num,th.num{text-align:right}th.sticky-col,td.sticky-col{position:sticky;left:0}th.sticky-col{z-index:5;background:#0f171a}td.sticky-col{z-index:1;background:var(--color-surface)}tbody tr:nth-child(even) td.sticky-col{background:#11181c}tbody tr:hover td.sticky-col{background:#172126}th.pin-edge,td.pin-edge{border-right:1px solid transparent}.is-scrolled-x th.pin-edge,.is-scrolled-x td.pin-edge{border-right-color:var(--color-border-strong)}.small-table table{min-width:620px}.wide-table table{min-width:1120px}.compact-table table,.fit-table table{min-width:100%;table-layout:auto}.col-compact{width:1%;max-width:96px}.empty{padding:18px;color:var(--muted)}
-.risk-row-itm td{background:rgba(255,111,120,.10)}.risk-row-near td{background:rgba(246,194,91,.09)}.risk-row-clear td{background:rgba(122,167,255,.07)}.risk-row-itm td.sticky-col{background:linear-gradient(rgba(255,111,120,.10),rgba(255,111,120,.10)),var(--color-surface)}.risk-row-near td.sticky-col{background:linear-gradient(rgba(246,194,91,.09),rgba(246,194,91,.09)),var(--color-surface)}.risk-row-clear td.sticky-col{background:linear-gradient(rgba(122,167,255,.07),rgba(122,167,255,.07)),var(--color-surface)}.risk-row-itm td:first-child{box-shadow:inset 3px 0 0 var(--risk-itm)}.risk-row-near td:first-child{box-shadow:inset 3px 0 0 var(--risk-near)}.risk-row-clear td:first-child{box-shadow:inset 3px 0 0 var(--risk-otm)}.risk-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}.dot-bad{background:var(--risk-itm)}.dot-warn{background:var(--risk-near)}.dot-good,.dot-blue{background:var(--risk-otm)}.segmented button.active .risk-dot{box-shadow:0 0 0 2px #061a18}
-.float-head{position:fixed;z-index:35;overflow:hidden;background:#0f171a;border-bottom:1px solid var(--color-border-strong);box-shadow:0 8px 16px rgba(0,0,0,.4)}.float-head[hidden]{display:none}.float-head table{min-width:0;width:auto;table-layout:fixed}.float-head th{position:relative;border-bottom:0}
-.risk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}.risk-card{background:var(--color-surface-raised);border:1px solid var(--line2);border-radius:var(--radius-panel);padding:12px}.risk-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.risk-title{font-weight:900}.risk-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-top:8px;color:var(--muted);font-size:12px}.pill{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;max-width:150px;min-height:22px;line-height:1.05;font-size:12px;border-radius:var(--radius-control);padding:4px 8px;background:#1c2a2d;color:var(--muted);font-weight:850;white-space:nowrap}.pill.high,.pill.bad{background:#3a171d;color:#ffc4c9}.pill.medium,.pill.warn{background:#4a330f;color:#ffe1a0}.pill.low,.pill.blue{background:#17243c;color:#cadcff}.pill.good{background:#143420;color:#bff3c7}
-.chart-card{background:var(--panel3);border:1px solid var(--line2);border-radius:8px;padding:14px;min-width:0;overflow:hidden}.chart-title{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}.chart-title strong{font-size:16px}.chart-title .muted{font-size:13px}.chart-wrap{height:310px;position:relative;min-width:0}.chart-canvas{width:100%!important;height:100%!important}.chart{width:100%;height:285px;display:block}.chart text{fill:#c0cbc7;font-size:15px;font-weight:650}.axis{stroke:#42585d;stroke-width:1.2}.grid-line{stroke:#26383c;stroke-width:1}.line{fill:none;stroke-width:3}.bar-pos{fill:#66d37a}.bar-neg{fill:#ff7078}.bar-label{fill:#d7e3de;font-size:12px;font-weight:750}.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.legend-item{font-size:13px;color:var(--muted);display:inline-flex;gap:6px;align-items:center}.legend-swatch{width:11px;height:11px;border-radius:2px}.chart-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;color:#c0cbc7!important;font-size:13px;font-weight:700}.chart-legend span{display:inline-flex;align-items:center;gap:6px;color:#c0cbc7!important}.chart-legend i{display:inline-block;width:12px;height:12px;border-radius:2px}
-.note-list{display:grid;gap:8px}.note{border-left:3px solid var(--accent);background:var(--panel3);border-radius:8px;padding:10px 12px}.note strong{display:block}details{border:1px solid var(--line2);border-radius:8px;padding:12px;background:var(--panel3)}summary{cursor:pointer;font-weight:850}.footnote{font-size:12px;color:var(--muted);margin-top:8px}
-.waterfall{display:grid;gap:8px}.water-row{display:grid;grid-template-columns:210px minmax(140px,1fr) 112px;gap:10px;align-items:center}.bar-track{height:18px;border-radius:999px;background:#1b282b;overflow:hidden}.bar{height:100%;border-radius:999px}.bar.pos{background:var(--green)}.bar.neg{background:var(--red)}.bar.warn-text{background:var(--amber)}.bar.blue{background:var(--blue)}
-.option-controls{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:0 0 14px;padding:12px 14px;background:var(--panel3);border:1px solid var(--line2);border-radius:8px;box-shadow:0 10px 28px rgba(0,0,0,.18)}.option-status{color:var(--muted);font-size:13px}.action-btn{border:0;border-radius:8px;background:var(--accent);color:#06201b;font-weight:900;padding:9px 12px;cursor:pointer;white-space:nowrap}.action-btn:disabled{opacity:.55;cursor:wait}
-.candidate-card{padding:14px;border:1px solid var(--line2);border-radius:8px;background:#11191c}.candidate-action{font-size:18px;font-weight:900}.state-title{margin-top:12px;color:var(--muted);font-weight:850;text-transform:uppercase;font-size:12px;letter-spacing:.04em}.state-grid{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 12px}.candidate-mini{padding:7px 8px;border-radius:7px;background:#0d1417;min-width:118px;max-width:260px;flex:0 1 auto}.candidate-mini.wide{min-width:220px;max-width:520px}.candidate-mini b{display:block;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.candidate-mini span{display:block;overflow:hidden;text-overflow:ellipsis}
+.hero h1{font-size:34px;line-height:1.05;margin:0 0 8px;font-weight:650;letter-spacing:-.02em}.sub{color:var(--muted);font-size:14px}.status-strip{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.badge{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--color-surface);border-radius:var(--radius-control);padding:5px 9px;color:var(--color-text-2);font-size:12px;font-weight:550;white-space:nowrap}.badge.good,.badge.warn,.badge.bad,.badge.blue{color:var(--color-text-2)}.badge.good::before,.badge.warn::before,.badge.bad::before,.badge.blue::before{content:"";width:8px;height:8px;border-radius:50%;flex:0 0 auto;background:var(--marker)}.badge.good{--marker:var(--color-positive)}.badge.warn{--marker:var(--color-attention)}.badge.bad{--marker:var(--color-negative)}.badge.blue{--marker:var(--color-info)}
+.basis-control{display:flex;justify-content:flex-end;margin-top:8px}.basis-control .segmented{border:1px solid var(--line2);border-radius:var(--radius-control);padding:4px;background:var(--color-surface-muted)}.basis-control a,.range-panel a{display:inline-flex;align-items:center;text-decoration:none}
+.control-label{color:var(--muted);font-size:12px;text-transform:uppercase;font-weight:600;letter-spacing:.06em}.segmented{display:flex;gap:4px;flex-wrap:wrap}.range-panel{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding:10px 12px;background:var(--color-surface-muted);border:1px solid var(--line2);border-radius:var(--radius-panel)}.range-panel .segmented button{padding:7px 10px}
+.grid{display:grid;gap:12px}.grid>*{min-width:0}.grid.two-even>.table-card{align-self:start}.metrics{grid-template-columns:repeat(4,minmax(180px,1fr))}.two{grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr)}.two-even{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card,.panel{background:var(--panel3);border:1px solid var(--line2);border-radius:var(--radius-panel);box-shadow:var(--card-shadow)}.card{padding:14px}.card.edge-alert{border-color:color-mix(in srgb,var(--color-negative) 55%,var(--color-surface));box-shadow:inset 0 3px 0 var(--color-negative),var(--card-shadow)}.card.edge-caution{border-color:color-mix(in srgb,var(--color-attention) 45%,var(--color-surface));box-shadow:inset 0 3px 0 var(--color-attention),var(--card-shadow)}.panel{padding:16px}
+.metric-label{color:var(--muted);font-size:12px;font-weight:550;text-transform:uppercase;letter-spacing:.06em}.metric-value{font-size:25px;font-weight:650;letter-spacing:-.015em;margin-top:5px;line-height:1.08}.metric-note{color:var(--muted);font-size:12px;margin-top:5px}.pos{color:var(--text-positive)}.neg{color:var(--text-negative)}.neutral{color:var(--color-neutral)}.muted{color:var(--muted)}.warn-text{color:var(--color-attention)}.blue,.risk-otm-text{color:var(--text-info)}.risk-near-text{color:var(--color-attention)}.risk-itm-text{color:var(--text-negative)}.mono{font-variant-numeric:tabular-nums}
+h2{font-size:21px;font-weight:650;letter-spacing:-.01em;margin:22px 0 10px}h3{font-size:16px;font-weight:600;margin:0 0 10px}.section{display:none}.section.active{display:block}.section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:20px 0 10px}.section-head h2{margin:0}.section-note{color:var(--muted);font-size:13px;margin-top:4px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}.toolbar input,.toolbar select,.section-head select{background:var(--color-surface-muted);color:var(--text);border:1px solid var(--line2);border-radius:var(--radius-control);padding:9px 11px;min-height:38px}.toolbar input{min-width:260px}.toolbar .segmented{background:var(--color-surface-muted);border:1px solid var(--line2);border-radius:var(--radius-control);padding:3px}.toolbar .segmented button{padding:7px 10px}
+.table-card{position:relative;background:var(--panel3);border:1px solid var(--line2);border-radius:var(--radius-panel);overflow:hidden}.table-card.more-right::after{content:"\\203A";position:absolute;top:var(--cue-top,0);right:0;bottom:0;width:44px;display:grid;place-items:center;padding-left:14px;color:var(--text);font-size:22px;font-weight:700;background:linear-gradient(to right,transparent,var(--color-surface) 70%);pointer-events:none;z-index:6}.table-title{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:12px 14px 4px;background:transparent}.table-title strong{font-size:15px;font-weight:600}.table-title span{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.table-scroll{overflow:auto;max-height:620px;scrollbar-color:var(--color-border-strong) var(--color-surface-muted)}table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;min-width:820px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--color-row-line);vertical-align:middle;white-space:nowrap}tbody tr:hover td{background:color-mix(in srgb,var(--color-info) 6%,var(--color-surface))}th{position:sticky;top:0;z-index:3;background:var(--color-surface);color:var(--color-text-muted);font-size:12.5px;font-weight:500;border-bottom-color:var(--color-border-strong)}th.sortable{padding:0}th button{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;padding:8px 10px}th button:focus-visible{outline:2px solid var(--color-info);outline-offset:-2px}th[aria-sort]{color:var(--text);font-weight:600}.sort-arrow{display:inline-block;margin-left:5px;color:var(--accent);font-size:10px}td.num,th.num{text-align:right}td.pos,td.neg,td.blue,td.warn-text,td.risk-itm-text,td.risk-near-text,td.risk-otm-text{font-weight:500}th.sticky-col,td.sticky-col{position:sticky;left:0}th.sticky-col{z-index:5;background:var(--color-surface)}td.sticky-col{z-index:1;background:var(--color-surface)}tbody tr:hover td.sticky-col{background:color-mix(in srgb,var(--color-info) 6%,var(--color-surface))}th.pin-edge,td.pin-edge{border-right:1px solid transparent}.is-scrolled-x th.pin-edge,.is-scrolled-x td.pin-edge{border-right-color:var(--color-border-strong)}.small-table table{min-width:620px}.wide-table table{min-width:1120px}.compact-table table,.fit-table table{min-width:100%;table-layout:auto}.fixed-cols table{table-layout:fixed}.fixed-width table{table-layout:fixed;min-width:0}.fixed-width td,.fixed-width th{overflow:hidden;text-overflow:ellipsis}.col-compact{width:1%;max-width:96px}.empty{padding:18px;color:var(--muted)}
+.risk-row-itm td:first-child{box-shadow:inset 4px 0 0 var(--risk-itm)}.risk-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}.dot-bad{background:var(--risk-itm)}.dot-warn{background:var(--risk-near)}.dot-good,.dot-blue{background:var(--risk-otm)}
+.float-head{position:fixed;z-index:35;overflow:hidden;background:var(--color-surface);border-bottom:1px solid var(--color-border-strong);box-shadow:0 8px 16px rgba(0,0,0,.4)}.float-head[hidden]{display:none}.float-head table{min-width:0;width:auto;table-layout:fixed}.float-head th{position:relative;border-bottom:0}
+.risk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}.risk-card{background:var(--panel3);border:1px solid var(--line2);border-radius:var(--radius-panel);padding:12px}.risk-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.risk-title{font-weight:650}.risk-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-top:8px;color:var(--muted);font-size:12px}.pill{display:inline-flex;align-items:center;justify-content:flex-start;gap:6px;flex:0 0 auto;max-width:150px;min-height:22px;line-height:1.05;font-size:12px;border-radius:var(--radius-control);padding:3px 0;background:transparent;color:var(--color-text-2);font-weight:500;white-space:nowrap}.pill::before{content:"";width:8px;height:8px;border-radius:50%;flex:0 0 auto;background:var(--marker,var(--color-text-muted))}.pill.high,.pill.bad{--marker:var(--color-negative);color:var(--text-negative);font-weight:600}.pill.medium,.pill.warn{--marker:var(--color-attention)}.pill.low,.pill.blue{--marker:var(--color-info)}.pill.good{--marker:var(--color-positive)}
+.chart-card{background:var(--panel3);border:1px solid var(--line2);border-radius:var(--radius-panel);box-shadow:var(--card-shadow);padding:14px;min-width:0;overflow:hidden}.chart-title{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}.chart-title strong{font-size:16px;font-weight:600}.chart-title .muted{font-size:13px}.chart-wrap{height:310px;position:relative;min-width:0}.chart-canvas{width:100%!important;height:100%!important}.chart{width:100%;height:285px;display:block}.chart text{fill:var(--color-text-2);font-size:15px;font-weight:500}.axis{stroke:var(--color-border-strong);stroke-width:1.2}.grid-line{stroke:var(--color-border);stroke-width:1}.line{fill:none;stroke-width:3}.bar-pos{fill:var(--color-positive)}.bar-neg{fill:var(--color-negative)}.bar-label{fill:var(--color-text-2);font-size:12px;font-weight:600}.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.legend-item{font-size:13px;color:var(--muted);display:inline-flex;gap:6px;align-items:center}.legend-swatch{width:11px;height:11px;border-radius:2px}.chart-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;color:var(--color-text-2)!important;font-size:13px;font-weight:500}.chart-legend span{display:inline-flex;align-items:center;gap:6px;color:var(--color-text-2)!important}.chart-legend i{display:inline-block;width:12px;height:12px;border-radius:2px}.chart-legend i.line{width:16px;height:0;border-radius:0;border-top:2px solid currentColor;background:none!important}.chart-legend i.line.dashed{border-top-style:dashed}
+.note-list{display:grid;gap:8px}.note-rows{list-style:none;margin:0;padding:4px 14px;background:var(--panel3);border:1px solid var(--line2);border-radius:var(--radius-panel)}.note-rows li{display:flex;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--color-row-line)}.note-rows li:last-child{border-bottom:0}.note-rows .pill{min-width:84px}.note{border-left:3px solid var(--accent);background:var(--panel3);border-radius:var(--radius-control);padding:10px 12px}.note strong{display:block}details{border:1px solid var(--line2);border-radius:var(--radius-panel);padding:12px;background:var(--panel3)}summary{cursor:pointer;font-weight:600}.footnote{font-size:12px;color:var(--muted);margin-top:8px}
+.waterfall{display:grid;gap:8px}.water-row{display:grid;grid-template-columns:210px minmax(140px,1fr) 112px;gap:10px;align-items:center}.water-row>strong{font-weight:500}.water-row>.mono{font-weight:600}.bar-track{height:18px;border-radius:999px;background:var(--color-surface-muted);overflow:hidden}.bar{height:100%;border-radius:999px}.bar.pos{background:var(--green)}.bar.neg{background:var(--red)}.bar.warn-text{background:var(--amber)}.bar.blue{background:var(--blue)}
+.option-controls{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:0 0 14px;padding:12px 14px;background:var(--panel3);border:1px solid var(--line2);border-radius:var(--radius-panel);box-shadow:var(--card-shadow)}.option-status{color:var(--muted);font-size:13px}.action-btn{border:1px solid var(--color-border-strong);border-radius:var(--radius-control);background:transparent;color:var(--text);font-weight:500;padding:9px 12px;cursor:pointer;white-space:nowrap}.action-btn:disabled{opacity:.55;cursor:wait}
+.candidate-card{padding:14px;border:1px solid var(--line2);border-radius:var(--radius-panel);background:var(--panel3);box-shadow:var(--card-shadow)}.candidate-action{font-size:18px;font-weight:650}.state-title{margin-top:12px;color:var(--muted);font-weight:600;text-transform:uppercase;font-size:12px;letter-spacing:.04em}.state-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:7px;margin:6px 0 12px}.candidate-mini{padding:7px 9px;border-radius:var(--radius-control);background:transparent;border:1px solid var(--line2);min-width:0}.candidate-mini.wide{grid-column:span 2}.candidate-mini b{display:block;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.candidate-mini span{display:block;overflow:hidden;text-overflow:ellipsis}
 .loading-panel{min-height:220px;display:grid;place-items:center;text-align:center}.loading-panel h2{margin:0 0 8px}.loading-panel p{margin:0;color:var(--muted)}.retry-load{margin-top:14px}
-.view-updating{position:fixed;right:18px;bottom:18px;z-index:90;background:#11201d;border:1px solid #2d4b46;color:#c8fff6;border-radius:999px;padding:8px 12px;font-weight:850;box-shadow:0 10px 28px rgba(0,0,0,.28);opacity:0;transform:translateY(8px);transition:opacity .12s ease,transform .12s ease;pointer-events:none}body.is-rendering .view-updating,body.is-loading .view-updating{opacity:1;transform:translateY(0)}
+.view-updating{position:fixed;right:18px;bottom:18px;z-index:90;background:var(--color-surface-raised);border:1px solid var(--color-border-strong);color:var(--text);border-radius:999px;padding:8px 12px;font-weight:600;box-shadow:0 10px 28px rgba(0,0,0,.28);opacity:0;transform:translateY(8px);transition:opacity .12s ease,transform .12s ease;pointer-events:none}body.is-rendering .view-updating,body.is-loading .view-updating{opacity:1;transform:translateY(0)}
 @media(max-width:1419px){.topbar-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}.nav{grid-column:1/-1;grid-row:2;width:100%;justify-content:flex-start}.nav button{padding:8px}}
 @media(max-width:1160px){.topbar-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}.nav{grid-column:1/-1;grid-row:2;width:100%;justify-content:flex-start}.hero{grid-template-columns:1fr}.hero h1{font-size:28px}.brand small{display:none}.nav button{padding:8px}.actions .secondary,.actions .primary{padding:8px 10px}}
 @media(max-width:980px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.two-even,.three{grid-template-columns:1fr}.chart,.chart-wrap{height:280px}}
@@ -206,34 +207,43 @@ const theme = {
   attention: cssColor("--color-attention", "#f6c25b"),
   negative: cssColor("--color-negative", "#ff6f78"),
   positive: cssColor("--color-positive", "#7ee092"),
-  neutral: cssColor("--color-neutral", "#aab7ad"),
+  neutral: cssColor("--color-neutral", "#b8c4d6"),
   benchmark: cssColor("--color-benchmark", "#b8c2cc"),
-  surfaceRaised: cssColor("--color-surface-raised", "#11191c"),
-  borderStrong: cssColor("--color-border-strong", "#365257"),
-  text: cssColor("--color-text", "#eef7ef"),
-  textMuted: cssColor("--color-text-muted", "#aab7ad")
+  onTarget: cssColor("--color-on-target", "#5c7396"),
+  series: cssColor("--color-series", "#7f93b5"),
+  counterfactual: cssColor("--color-counterfactual", "#5d6b80"),
+  surfaceRaised: cssColor("--color-surface-raised", "#182539"),
+  borderStrong: cssColor("--color-border-strong", "#364b6b"),
+  text: cssColor("--color-text", "#edf3fb"),
+  textMuted: cssColor("--color-text-muted", "#b8c4d6")
 };
 const colors = [theme.accent,theme.info,theme.attention,"#b99cff","#ff8e96",theme.positive];
+const benchmarkColors = ["#9aa6b8","#7c8aa1","#66748c","#56637a"];
+const benchmarkDash = (i) => i % 2 === 0 ? [6, 4] : [];
+const isPaceSeries = (name) => /pace|target/i.test(String(name || ""));
+const quietLineColor = (name, i) => i === 0 ? theme.accent : isPaceSeries(name) ? theme.textMuted : benchmarkColors[(i - 1) % benchmarkColors.length];
 let chartSeq = 0;
 let pendingCharts = [];
 let chartInstances = [];
 const $ = (id) => document.getElementById(id);
 const safe = (v) => String(v ?? "n/a").replace(/[&<>"']/g, (ch) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;","'":"&#39;"}[ch]));
 const numeric = (v) => v === null || v === undefined || v === "" || Number.isNaN(Number(v)) ? null : Number(v);
+// Negative figures use the minus sign (U+2212): a hyphen gets a gap when figures are tabular.
+const withMinus = (text) => String(text).replace(/^-/, "\u2212");
 const fmtMoney = (v, digits=0) => {
   const places = Number.isInteger(digits) ? digits : 0;
-  return numeric(v) === null ? "n/a" : new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",minimumFractionDigits:places,maximumFractionDigits:places}).format(Number(v));
+  return numeric(v) === null ? "n/a" : withMinus(new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",minimumFractionDigits:places,maximumFractionDigits:places}).format(Number(v)));
 };
 const fmtCompactMoney = (v) => {
   if (numeric(v) === null) return "n/a";
   const n = Number(v);
-  const sign = n < 0 ? "-" : "";
+  const sign = n < 0 ? "\u2212" : "";
   const abs = Math.abs(n);
-  if (abs >= 1000000) return `${sign}$${(abs/1000000).toFixed(1)}m`;
-  if (abs >= 1000) return `${sign}$${(abs/1000).toFixed(abs >= 10000 ? 0 : 1)}k`;
+  if (abs >= 1000000) return `${sign}$${(abs/1000000).toFixed(1).replace(/\\.0$/,"")}m`;
+  if (abs >= 1000) return `${sign}$${(abs/1000).toFixed(abs >= 10000 ? 0 : 1).replace(/\\.0$/,"")}k`;
   return `${sign}$${abs.toFixed(0)}`;
 };
-const fmtPct = (v) => numeric(v) === null ? "n/a" : new Intl.NumberFormat("en-US",{style:"percent",minimumFractionDigits:1,maximumFractionDigits:1}).format(Number(v));
+const fmtPct = (v) => numeric(v) === null ? "n/a" : withMinus(new Intl.NumberFormat("en-US",{style:"percent",minimumFractionDigits:1,maximumFractionDigits:1}).format(Number(v)));
 const fmtPctNumber = (v) => numeric(v) === null ? "" : (Number(v) * 100).toFixed(2).replace(/\\.?0+$/,"");
 const fmtNum = (v) => numeric(v) === null ? "n/a" : new Intl.NumberFormat("en-US",{maximumFractionDigits:0}).format(Number(v));
 const fmtDec = (v,d=2) => numeric(v) === null ? "n/a" : Number(v).toFixed(d);
@@ -254,7 +264,7 @@ const monthName = (v) => {
   return Number.isNaN(d.getTime()) ? fmtDate(v) : d.toLocaleDateString("en-US",{month:"short",year:"numeric",timeZone:"UTC"});
 };
 const cls = (v) => numeric(v) === null ? "neutral" : Number(v) < 0 ? "neg" : Number(v) > 0 ? "pos" : "neutral";
-const moneynessCls = (v) => numeric(v) === null ? "neutral" : Number(v) > 0 ? "risk-itm-text" : Number(v) < 0 ? "risk-otm-text" : "neutral";
+const moneynessCls = () => "neutral";
 const bandTone = (value, floor=targetFloor(), target=targetReturn()) => {
   if (numeric(value) === null) return "";
   if (numeric(floor) === null || numeric(target) === null) return cls(value);
@@ -269,8 +279,8 @@ function labelize(v){
   return safe(String(v ?? "n/a").replaceAll("_"," ").replace(/\\b\\w/g, ch => ch.toUpperCase()));
 }
 function badge(text, type=""){ return `<span class="badge ${type}">${safe(text)}</span>`; }
-function card(label, value, note="", klass=""){
-  return `<div class="card"><div class="metric-label">${safe(label)}</div><div class="metric-value mono ${klass}">${value}</div>${note ? `<div class="metric-note">${note}</div>` : ""}</div>`;
+function card(label, value, note="", klass="", edge=""){
+  return `<div class="card${edge ? ` edge-${edge}` : ""}"><div class="metric-label">${safe(label)}</div><div class="metric-value mono ${klass}">${value}</div>${note ? `<div class="metric-note">${note}</div>` : ""}</div>`;
 }
 function statusPill(value, row={}){
   const text = labelize(value || "n/a");
@@ -288,6 +298,7 @@ function statusPill(value, row={}){
   return `<span class="pill ${tone}">${text}</span>`;
 }
 function sectionHead(title, note="", right=""){
+  if (!title) return `<div class="section-head page-note"><div>${note ? `<div class="section-note">${note}</div>` : ""}</div>${right}</div>`;
   return `<div class="section-head"><div><h2>${safe(title)}</h2>${note ? `<div class="section-note">${note}</div>` : ""}</div>${right}</div>`;
 }
 function segmentedControl(control, options, selected){
@@ -454,7 +465,12 @@ function dataTable(tableId, rows, columns, opts={}){
   }).join("")}</tr>`).join("");
   // Tables with up to four columns fit their container instead of forcing a sideways scroll.
   const fit = columns.length <= 4 ? "fit-table" : "";
-  return `<div class="table-card ${opts.small ? "small-table" : ""} ${opts.wide ? "wide-table" : ""} ${opts.compact ? "compact-table" : ""} ${fit}" data-table="${safe(tableId)}">${title}<div class="table-scroll" style="${opts.maxHeight ? `max-height:${opts.maxHeight}px` : ""}"><table><thead>${head}</thead><tbody>${body}</tbody></table></div></div>`;
+  // opts.widths gives every column a fixed width, so repeated tables line up with each other.
+  const widths = opts.widths ? columns.map(c => opts.widths[c.key] || 120) : null;
+  const colgroup = widths ? `<colgroup>${widths.map(w => `<col style="width:${w}px">`).join("")}</colgroup>` : "";
+  const tableStyle = widths ? ` style="width:${widths.reduce((a,b)=>a+b,0)}px"` : "";
+  const layout = widths ? "fixed-width" : opts.evenColumns ? "fixed-cols" : "";
+  return `<div class="table-card ${opts.small ? "small-table" : ""} ${opts.wide ? "wide-table" : ""} ${opts.compact ? "compact-table" : ""} ${fit} ${layout}" data-table="${safe(tableId)}">${title}<div class="table-scroll" style="${opts.maxHeight ? `max-height:${opts.maxHeight}px` : ""}"><table${tableStyle}>${colgroup}<thead>${head}</thead><tbody>${body}</tbody></table></div></div>`;
 }
 function sortTable(tableId,key){
   const current = appState.sort[tableId] || {};
@@ -500,15 +516,32 @@ function dateLabel(value, mode="auto"){
   const month = d.toLocaleDateString("en-US",{month:"short",timeZone:"UTC"});
   const year = d.getUTCFullYear();
   if (mode === "year") return String(year);
-  if (mode === "day-month") return `${d.getUTCDate()}-${month}-${year}`;
+  if (mode === "day-month") return `${d.getUTCDate()} ${month} ${year}`;
   if (mode === "month-year") return `${month} ${year}`;
   return `${month} ${year}`;
 }
+function chartLegendHtml(config){
+  const legend = config.options?.plugins?.legend;
+  const datasets = config.data?.datasets || [];
+  if (!legend || legend.display === false) return "";
+  legend.display = false;
+  if (datasets.length < 2) return "";
+  const line = config.type === "line";
+  return `<div class="chart-legend">${datasets.map(ds => {
+    const color = Array.isArray(ds.backgroundColor) ? (ds.legendColor || ds.backgroundColor[0]) : (ds.legendColor || ds.borderColor || ds.backgroundColor);
+    const dashed = line && Array.isArray(ds.borderDash) && ds.borderDash.length;
+    return `<span><i class="${line ? `line${dashed ? " dashed" : ""}` : ""}" style="${line ? `color:${color}` : `background:${color}`}"></i>${safe(ds.label)}</span>`;
+  }).join("")}</div>`;
+}
 function chartRegister(title, subtitle, config, footer=""){
+  footer = chartLegendHtml(config) + footer;
   const id = `chart-${++chartSeq}`;
   pendingCharts.push({id, config});
   return `<div class="chart-card"><div class="chart-title"><strong>${safe(title)}</strong>${subtitle ? `<span class="muted">${safe(subtitle)}</span>` : ""}</div><div class="chart-wrap"><canvas id="${id}" class="chart-canvas" role="img" aria-label="${safe(subtitle ? `${title}. ${subtitle}` : title)}"></canvas></div>${footer}</div>`;
 }
+// Fixed room for axis labels keeps the plot areas of neighbouring charts aligned.
+function fitAxisHeight(scale){ scale.height = Math.max(scale.height, 44); }
+function fitAxisWidth(scale){ scale.width = Math.max(scale.width, 60); }
 function chartCommonOptions(valueFormatter){
   return {
     responsive: true,
@@ -520,7 +553,7 @@ function chartCommonOptions(valueFormatter){
         display: true,
         position: "bottom",
         align: "start",
-        labels: {color: theme.textMuted, boxWidth: 12, boxHeight: 12, padding: 14, font: {size: 13, weight: 650}}
+        labels: {color: theme.textMuted, boxWidth: 12, boxHeight: 12, padding: 14, font: {size: 13, weight: 500}}
       },
       tooltip: {
         backgroundColor: theme.surfaceRaised,
@@ -544,23 +577,26 @@ function chartCommonOptions(valueFormatter){
         grid: {display: false},
         ticks: {
           color: theme.textMuted,
-          font: {size: 12, weight: 650},
+          font: {size: 12, weight: 500},
           maxRotation: 0,
           minRotation: 0,
           autoSkip: true,
           maxTicksLimit: window.innerWidth < 760 ? 4 : 7,
           callback(value){
-            const label = this.getLabelForValue(value);
-            return label.includes(" ") ? label.split(" ") : label;
+            const label = String(this.getLabelForValue(value));
+            const cut = label.lastIndexOf(" ");
+            return cut > 0 ? [label.slice(0, cut), label.slice(cut + 1)] : label;
           }
-        }
+        },
+        afterFit: fitAxisHeight
       },
       y: {
-        grid: {color: cssColor("--color-border", "#26383b")},
-        border: {color: theme.borderStrong},
+        grid: {color: "rgba(150,175,210,.13)"},
+        border: {display: false, dash: [2, 4]},
+        afterFit: fitAxisWidth,
         ticks: {
           color: theme.textMuted,
-          font: {size: 12, weight: 650},
+          font: {size: 12, weight: 500},
           callback: (value) => valueFormatter(value)
         }
       }
@@ -580,7 +616,7 @@ function initCharts(){
     return;
   }
   window.Chart.defaults.color = theme.textMuted;
-  window.Chart.defaults.font.family = "-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif";
+  window.Chart.defaults.font.family = '"Inter Variable","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
   pendingCharts.forEach(({id, config}) => {
     const canvas = $(id);
     if (!canvas) return;
@@ -615,18 +651,20 @@ function lineChart(title, rows, xKey, yKey, seriesKey, yFormat=fmtDec){
   if (clean.length < 2) return `<div class="chart-card"><div class="chart-title"><strong>${safe(title)}</strong></div><div class="empty">Chart unavailable for the selected range.</div></div>`;
   const dates=[...new Set(clean.map(r => fmtDate(get(r,xKey))))].sort();
   const groups={}; clean.forEach(r => { const name = get(r,seriesKey) || "Series"; (groups[name] ||= []).push(r); });
-  const labels = dates.map(d => dateLabel(d, "day-month"));
+  const monthly = new Set(dates.map(d => d.slice(0, 7))).size === dates.length;
+  const labels = dates.map(d => dateLabel(d, monthly ? "month-year" : "day-month"));
   const datasets = Object.entries(groups).map(([name, vals], i) => {
     const byDate = new Map(vals.map(r => [fmtDate(get(r,xKey)), numeric(get(r,yKey))]));
     return {
       label: name,
       data: dates.map(d => byDate.has(d) ? byDate.get(d) : null),
-      borderColor: colors[i % colors.length],
-      backgroundColor: colors[i % colors.length],
-      borderWidth: 3,
-      pointRadius: 3,
-      pointHoverRadius: 6,
-      tension: 0.22,
+      borderColor: quietLineColor(name, i),
+      backgroundColor: quietLineColor(name, i),
+      borderWidth: i === 0 ? 2.5 : isPaceSeries(name) ? 1.2 : 1.5,
+      borderDash: isPaceSeries(name) ? [5, 4] : i === 0 ? [] : benchmarkDash(i - 1),
+      pointRadius: i === 0 ? dates.map((_, j) => j === dates.length - 1 ? 4 : 0) : 0,
+      pointHoverRadius: i === 0 ? 5 : 4,
+      tension: 0.25,
       spanGaps: true
     };
   });
@@ -652,9 +690,9 @@ function barChart(title, rows, xKey, yKey){
       datasets: [{
         label: "P&L",
         data: values,
-        backgroundColor: values.map(v => v >= 0 ? theme.positive : theme.negative),
+        backgroundColor: values.map(v => v >= 0 ? theme.series : theme.negative),
         borderWidth: 0,
-        borderRadius: 2,
+        borderRadius: 4,
         categoryPercentage: 0.72,
         barPercentage: 0.9,
         maxBarThickness: 96
@@ -669,6 +707,7 @@ function monthlyPnlBarChart(title, rows){
   const labels = clean.map(r => dateLabel(r.month || r.Date));
   const values = clean.map(r => displayMonthPnl(r) || 0);
   const options = chartCommonOptions(fmtCompactMoney);
+  options.layout = {padding: {right: monthlyLabelRoom()}};
   options.plugins.legend.display = false;
   options.scales.x.offset = true;
   options.scales.x.ticks.autoSkip = labels.length > 7;
@@ -680,9 +719,9 @@ function monthlyPnlBarChart(title, rows){
       datasets: [{
         label: "P&L",
         data: values,
-        backgroundColor: values.map(v => v >= 0 ? theme.positive : theme.negative),
+        backgroundColor: values.map(v => v >= 0 ? theme.series : theme.negative),
         borderWidth: 0,
-        borderRadius: 2,
+        borderRadius: 4,
         categoryPercentage: 0.72,
         barPercentage: 0.9,
         maxBarThickness: 96
@@ -691,6 +730,8 @@ function monthlyPnlBarChart(title, rows){
     options
   });
 }
+// Room right of the monthly charts for the Target and Floor labels; both monthly charts reserve it so they line up.
+function monthlyLabelRoom(){ return window.innerWidth >= 760 ? 82 : 0; }
 function monthlyReturnTargetChart(title, rows){
   const clean=(rows || []).filter(r=>displayMonthReturn(r)!==null);
   if (!clean.length) return `<div class="chart-card"><div class="chart-title"><strong>${safe(title)}</strong></div><div class="empty">Chart unavailable for the selected range.</div></div>`;
@@ -698,7 +739,7 @@ function monthlyReturnTargetChart(title, rows){
   const values = clean.map(r => displayMonthReturn(r) || 0);
   const target = targetReturn();
   const floor = targetFloor();
-  const bandColor = (value) => value < 0 ? theme.negative : value < floor ? theme.attention : value <= target ? theme.positive : theme.info;
+  const bandColor = (value) => value < 0 ? theme.negative : value < floor ? theme.attention : value <= target ? theme.onTarget : theme.info;
   const targetBandPlugin = {
     id: "targetBands",
     beforeDatasetsDraw(chart, args, opts) {
@@ -718,13 +759,9 @@ function monthlyReturnTargetChart(title, rows){
         ctx.fillRect(chartArea.left, y1, chartArea.right - chartArea.left, height);
       };
       ctx.save();
-      band(chartArea.top, yTarget, "rgba(109,168,255,.12)");
-      band(yTarget, yFloor, "rgba(126,224,146,.11)");
-      band(yFloor, yZero, "rgba(246,194,91,.13)");
-      band(yZero, chartArea.bottom, "rgba(255,111,120,.10)");
       ctx.strokeStyle = theme.info;
-      ctx.lineWidth = 2;
-      ctx.setLineDash([7, 5]);
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([6, 4]);
       ctx.beginPath();
       ctx.moveTo(chartArea.left, yTarget);
       ctx.lineTo(chartArea.right, yTarget);
@@ -735,6 +772,28 @@ function monthlyReturnTargetChart(title, rows){
       ctx.moveTo(chartArea.left, yFloor);
       ctx.lineTo(chartArea.right, yFloor);
       ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.strokeStyle = theme.borderStrong;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(chartArea.left, yZero);
+      ctx.lineTo(chartArea.right, yZero);
+      ctx.stroke();
+      ctx.restore();
+    },
+    afterDatasetsDraw(chart, args, opts) {
+      const {ctx, chartArea, scales} = chart;
+      if (!chartArea || !scales.y) return;
+      ctx.save();
+      ctx.font = '600 12px "Inter Variable", Inter, -apple-system, sans-serif';
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+      if (!opts.labels) { ctx.restore(); return; }
+      ctx.textAlign = "left";
+      ctx.fillStyle = theme.info;
+      ctx.fillText(`Target ${fmtPct(opts.target)}`, chartArea.right + 8, scales.y.getPixelForValue(opts.target) - 7);
+      ctx.fillStyle = theme.attention;
+      ctx.fillText(`Floor ${fmtPct(opts.floor)}`, chartArea.right + 8, scales.y.getPixelForValue(opts.floor) + 7);
       ctx.restore();
     }
   };
@@ -742,9 +801,12 @@ function monthlyReturnTargetChart(title, rows){
   options.scales.x.offset = true;
   options.scales.x.ticks.autoSkip = labels.length > 7;
   options.scales.x.ticks.maxTicksLimit = 7;
-  options.plugins.targetBands = {floor, target};
+  const sideLabels = monthlyLabelRoom() > 0;
+  options.plugins.targetBands = {floor, target, labels: sideLabels};
+  options.layout = {padding: {right: monthlyLabelRoom()}};
   options.plugins.legend.display = false;
-  const footer = `<div class="chart-legend"><span><i style="background:var(--band-negative)"></i>Negative</span><span><i style="background:var(--band-below)"></i>0-${safe(fmtPct(floor))}</span><span><i style="background:var(--band-target)"></i>Target band ${safe(fmtPct(floor))}-${safe(fmtPct(target))}</span><span><i style="background:var(--band-above)"></i>Above target</span></div>`;
+  const lineKeys = sideLabels ? "" : `<span><i class="line dashed" style="color:var(--color-info)"></i>Target ${safe(fmtPct(target))}</span><span><i class="line dashed" style="color:var(--color-attention)"></i>Floor ${safe(fmtPct(floor))}</span>`;
+  const footer = `<div class="chart-legend">${lineKeys}<span><i style="background:var(--band-negative)"></i>Negative</span><span><i style="background:var(--band-below)"></i>0-${safe(fmtPct(floor))}</span><span><i style="background:var(--band-target)"></i>On target ${safe(fmtPct(floor))}-${safe(fmtPct(target))}</span><span><i style="background:var(--band-above)"></i>Above target</span></div>`;
   return chartRegister(title, appState.range, {
     type: "bar",
     data: {
@@ -754,7 +816,7 @@ function monthlyReturnTargetChart(title, rows){
         data: values,
         backgroundColor: values.map(v => bandColor(v)),
         borderWidth: 0,
-        borderRadius: 2,
+        borderRadius: 4,
         categoryPercentage: 0.72,
         barPercentage: 0.9,
         maxBarThickness: 96
@@ -899,11 +961,11 @@ function activeCycleBlock(){
         ${activeCycleWaterfall(c)}
       </div>
       <div class="grid metrics" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-        ${card("Projected RoAC", fmtPct(c.projected_return_roac), `Target ${safe(fmtPct(c.target_return ?? targetReturn()))}`, returnTone)}
-        ${card("Cycle put exposure", fmtMoney(c.cycle_put_exposure), `${safe(fmtMoney(c.cycle_itm_put_exposure))} ITM`, c.cycle_itm_put_exposure ? "neg" : "")}
-        ${card("Portfolio put exposure", fmtMoney(c.portfolio_put_exposure), `${safe(fmtMoney(c.portfolio_itm_put_exposure))} ITM`, c.portfolio_itm_put_exposure ? "neg" : "")}
+        ${card("Projected RoAC", fmtPct(c.projected_return_roac), `Target ${safe(fmtPct(c.target_return ?? targetReturn()))}`, returnTone, returnTone === "neg" ? "alert" : returnTone === "warn-text" ? "caution" : "")}
+        ${card("Cycle put exposure", fmtMoney(c.cycle_put_exposure), `${safe(fmtMoney(c.cycle_itm_put_exposure))} ITM`)}
+        ${card("Portfolio put exposure", fmtMoney(c.portfolio_put_exposure), `${safe(fmtMoney(c.portfolio_itm_put_exposure))} ITM`)}
         ${card("ITM put cash required", fmtMoney(snap.itm_put_cash_required ?? c.portfolio_itm_put_exposure), `${safe(snap.itm_put_contracts || 0)} ITM puts`, (numeric(snap.itm_put_cash_required ?? c.portfolio_itm_put_exposure) || 0) > 0 ? "neg" : "")}
-        ${card("ITM put unrealized loss", fmtMoney(c.itm_put_unrealized_loss), "Active cycle signal", c.itm_put_unrealized_loss ? "neg" : "")}
+        ${card("ITM put unrealized loss", fmtMoney(c.itm_put_unrealized_loss), "Active cycle signal", c.itm_put_unrealized_loss ? "neg" : "", c.itm_put_unrealized_loss ? "alert" : "")}
         ${card("Covered-call upside foregone", fmtMoney(c.covered_call_upside_foregone), "Active cycle signal", c.covered_call_upside_foregone ? "warn-text" : "")}
       </div>
     </div>`;
@@ -936,7 +998,7 @@ function decisionActionRows(){
     {key:"dte",label:"DTE",num:true},
     {key:"recommendation",label:"Recommendation"},
     {key:"supporting_signals",label:"Signals",format:v=>Array.isArray(v)?safe(v.join(" · ")):safe(v)}
-  ], {title:"Ticker-level action queue", wide:true});
+  ], {title:"Ticker-level action queue", wide:true, pin:["priority","ticker"]});
 }
 function mini(label, value, tone="", wide=false){
   return `<div class="candidate-mini ${wide ? "wide" : ""}"><b>${safe(label)}</b><span class="mono ${tone}">${safe(value)}</span></div>`;
@@ -945,7 +1007,7 @@ function currentCandidateState(s){
   const open = (s.open_options || []).map(o=>`${safe(o.type)} ${fmtMoney(o.strike,2)} ${fmtDate(o.expiry)}${numeric(o.dte)!==null?` / ${safe(o.dte)} DTE`:""}`).join(" · ");
   return `<div class="state-title">Current state</div><div class="state-grid">
     ${mini("Current", fmtMoney(s.current_price,2))}
-    ${mini("Assigned", `${fmtNum(s.assigned_shares || 0)} shares${s.assignment_date ? ` · ${fmtDate(s.assignment_date)}` : ""}`)}
+    ${mini("Assigned", `${fmtNum(s.assigned_shares || 0)} shares${s.assignment_date ? ` · ${fmtDate(s.assignment_date)}` : ""}`, "", true)}
     ${mini("Cost basis", fmtMoney(s.cost_basis,2))}
     ${mini("Realized", fmtMoney(s.realized_pnl), cls(s.realized_pnl))}
     ${mini("Unrealized", fmtMoney(s.current_unrealized), cls(s.current_unrealized))}
@@ -953,6 +1015,7 @@ function currentCandidateState(s){
     ${mini("Open options", open || `${fmtNum(s.open_contracts || 0)} contracts`, "", true)}
   </div>`;
 }
+const candidateWidths = {action:214,contract_count:90,strike:92,expiry:116,dte:60,premium:160,roll_close_cost:124,roll_new_credit:128,roll_net_credit:168,incremental_exit_pnl:168,expected_value:140,expected_value_vs_current:160,exercise_result:116,no_exercise_result:136,upside_left:150,upside_foregone:196,exercise_probability:168,delta:96,liquidity:110,tradeability:124,quote_date:116,price_source:230,score:70,score_reason:420};
 function candidateTable(rows, status={}, tableKey=""){
   if (!rows || !rows.length) {
     const msg = status.message || "No actionable provider contract found for this ticker/action.";
@@ -967,7 +1030,7 @@ function candidateTable(rows, status={}, tableKey=""){
     {key:"expiry",label:"Expiry",format:fmtDate},
     {key:"dte",label:"DTE",num:true},
     {key:"premium",label:"Premium or new credit",format:fmtMoney,num:true,className:cls},
-    {key:"roll_close_cost",label:"Est. close cost",format:fmtMoney,num:true,className:cls},
+    {key:"roll_close_cost",label:"Est. close cost",format:fmtMoney,num:true},
     {key:"roll_new_credit",label:"Est. new credit",format:fmtMoney,num:true,className:cls},
     {key:"roll_net_credit",label:"Net credit after close",format:fmtMoney,num:true,className:cls},
     {key:"incremental_exit_pnl",label:"Exit proceeds change",format:fmtMoney,num:true,className:cls},
@@ -982,10 +1045,10 @@ function candidateTable(rows, status={}, tableKey=""){
     {key:"liquidity",label:"Liquidity"},
     {key:"tradeability",label:"Tradeability"},
     {key:"quote_date",label:"Quote date",format:fmtDate},
-    {key:"price_source",label:"Price source"},
+    {key:"price_source",label:"Price source",format:v=>`<span title="${safe(v)}">${safe(v)}</span>`},
     {key:"score",label:"Score",num:true},
-    {key:"score_reason",label:"Score reason"}
-  ], {wide:true, compact:true, count:false, pin:["action","strike","expiry"]});
+    {key:"score_reason",label:"Score reason",format:v=>`<span title="${safe(v)}">${safe(v)}</span>`}
+  ], {wide:true, compact:true, count:false, pin:["action","strike","expiry"], widths:candidateWidths});
 }
 function candidateCard(row){
   const rows = row.candidates || [row.recommended, ...(row.alternatives || [])].filter(Boolean);
@@ -1000,19 +1063,24 @@ function decisionStrikeQuality(){
   const s = decisionData().strike_quality || {};
   const putRows = (s.put_entry_quality || {}).bucket_summary || [];
   const callRows = (s.call_exit_quality || {}).bucket_summary || [];
+  const qualityValues = [...putRows, ...callRows].map(r => numeric(r.lifecycle_pnl) || 0);
+  const qualityRange = {min: Math.min(0, ...qualityValues), max: Math.max(0, ...qualityValues)};
   return `<div class="grid two-even">
-    ${strikeQualityChart("Put Entry Quality", putRows, theme.positive)}
-    ${strikeQualityChart("Call / Exit Quality", callRows, theme.accent)}
-  </div><div style="height:12px"></div><div class="grid two-even">
+    ${strikeQualityChart("Put Entry Quality", putRows, qualityRange)}
+    ${strikeQualityChart("Call / Exit Quality", callRows, qualityRange)}
+  </div><div style="height:12px"></div><div class="grid">
     ${strikeQualityTable("Put risk bucket lifecycle", putRows)}
     ${strikeQualityTable("Call risk bucket lifecycle", callRows)}
   </div>`;
 }
-function strikeQualityChart(title, rows, color){
-  return chartRegister(title, "", {
+function strikeQualityChart(title, rows, range=null, color=theme.series){
+  const options = chartCommonOptions(fmtCompactMoney);
+  options.plugins.legend.display = false;
+  if (range) { options.scales.y.suggestedMin = range.min; options.scales.y.suggestedMax = range.max; }
+  return chartRegister(title, "Lifecycle P&L by risk bucket", {
     type:"bar",
-    data:{labels:(rows || []).map(r=>r.bucket),datasets:[{label:"Lifecycle P&L",data:(rows || []).map(r=>numeric(r.lifecycle_pnl)===null?null:r.lifecycle_pnl),backgroundColor:(rows || []).map(r=>(numeric(r.lifecycle_pnl)||0)>=0?color:theme.negative),borderWidth:0,borderRadius:2}]},
-    options: chartCommonOptions(fmtCompactMoney)
+    data:{labels:(rows || []).map(r=>r.bucket),datasets:[{label:"Lifecycle P&L",data:(rows || []).map(r=>numeric(r.lifecycle_pnl)===null?null:r.lifecycle_pnl),backgroundColor:(rows || []).map(r=>(numeric(r.lifecycle_pnl)||0)>=0?color:theme.negative),borderWidth:0,borderRadius:4}]},
+    options
   });
 }
 function strikeQualityTable(title, rows){
@@ -1029,9 +1097,17 @@ function strikeQualityTable(title, rows){
     {key:"attribution_rate",label:"Attributed",format:fmtPct,num:true}
   ], {title, wide:true});
 }
+function severityPill(value){
+  const text = String(value || "info");
+  const tone = /error|fail/i.test(text) ? "bad" : /warn/i.test(text) ? "warn" : "blue";
+  return `<span class="pill ${tone}">${safe(text.charAt(0).toUpperCase() + text.slice(1))}</span>`;
+}
+// Machine timestamps inside notes are shown in local time.
+const localizeTimestamps = (text) => safe(text).replace(/\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d+)?)?(Z|[+-]\\d{2}:\\d{2})?/g, m => fmtLocalDateTime(m));
 function decisionCoverage(){
   const notes = decisionData().coverage_notes || [];
-  return `<div class="note-list">${notes.map(n=>`<div class="note"><strong>${safe(n.severity)}</strong><span class="muted">${safe(n.message)}</span></div>`).join("")}</div>`;
+  if (!notes.length) return `<div class="panel empty">No coverage notes.</div>`;
+  return `<ul class="note-rows">${notes.map(n=>`<li>${severityPill(n.severity)}<span>${localizeTimestamps(n.message)}</span></li>`).join("")}</ul>`;
 }
 __DECISION_RESPONSE_JS__
 async function loadDecisionLab(){
@@ -1096,7 +1172,7 @@ function renderHeader(){
   $("subtitle").textContent = `${data.source?.label || "IBKR Flex"} - ${dashboardLoaded ? `portfolio as of ${fmtDate(d.request?.as_of)}` : "loading portfolio data"}`;
   $("statusStrip").innerHTML = [
     dashboardLoaded ? badge(`${priced}/${required} priced`, missing > 0 ? "bad" : "good") : badge("Loading", "blue"),
-    badge(`${issue.total_count ?? 0} actionable issues`, (issue.total_count || 0) ? "bad" : "good"),
+    badge(`${issue.total_count ?? 0} actionable issues`, issue.severity === "error" ? "bad" : (issue.total_count || 0) ? "warn" : "good"),
     dashboardLoaded ? badge(`Prices updated ${fmtLocalTime(freshness.prices_updated_at)}`) : badge("IBKR Flex")
   ].join("");
   renderBasisControl();
@@ -1308,11 +1384,13 @@ function assignmentHorizontalOptions(valueFormatter){
   options.scales.x = {
     grid: {color: cssColor("--color-border", "#26383b")},
     border: {color: theme.borderStrong},
-    ticks: {color: theme.textMuted, font: {size: 12, weight: 650}, callback: (value) => valueFormatter(value)}
+    afterFit: fitAxisHeight,
+    ticks: {color: theme.textMuted, font: {size: 12, weight: 500}, callback: (value) => valueFormatter(value)}
   };
   options.scales.y = {
     grid: {display: false},
-    ticks: {color: theme.text, font: {size: 12, weight: 750}, autoSkip: false}
+    afterFit: fitAxisWidth,
+    ticks: {color: theme.text, font: {size: 12, weight: 600}, autoSkip: false}
   };
   return options;
 }
@@ -1320,15 +1398,15 @@ function assignmentOutcomeChart(summary){
   const options = chartCommonOptions(fmtCompactMoney);
   options.plugins.legend.display = false;
   const rows = [
-    {label:"Actual path", value:summary.actual_total_pnl, color:theme.info},
-    {label:"Hold counterfactual", value:summary.counterfactual_total_pnl, color:theme.benchmark},
-    {label:"Actual less hold", value:summary.delta_actual_minus_hold, color:assignmentDeltaColor(summary.delta_actual_minus_hold, summary.assigned_capital)}
+    {label:"Actual", value:summary.actual_total_pnl, color:theme.info},
+    {label:"Hold", value:summary.counterfactual_total_pnl, color:theme.counterfactual},
+    {label:"Difference", value:summary.delta_actual_minus_hold, color:assignmentDeltaColor(summary.delta_actual_minus_hold, summary.assigned_capital)}
   ];
   return chartRegister("Actual vs Hold Outcome", "same selected cohort and horizon", {
     type: "bar",
     data: {labels: rows.map(r => r.label), datasets: [{label:"P&L", data: rows.map(r => numeric(r.value)||0), backgroundColor: rows.map(r => r.color), borderWidth:0, borderRadius:2}]},
     options
-  }, `<div class="footnote">Actual path is assigned-put premium plus post-assignment option cashflows and assigned-stock P&L. Hold counterfactual is assigned shares held to the selected horizon, less estimated redeployment income lost.</div>`);
+  });
 }
 function assignmentTickerDeltaChart(rows){
   const sorted = [...(rows || [])].sort((a,b)=>(numeric(a.delta_actual_minus_hold)||0)-(numeric(b.delta_actual_minus_hold)||0));
@@ -1344,33 +1422,40 @@ function assignmentTickerDeltaChart(rows){
     options
   });
 }
-function assignmentCohortChart(rows){
+function sharedPnlRange(...groups){
+  const values = groups.flat().flatMap(r => [r.actual_total_pnl, r.counterfactual_total_pnl, r.delta_actual_minus_hold].map(v => numeric(v) || 0));
+  if (!values.length) return null;
+  return {min: Math.min(0, ...values), max: Math.max(0, ...values)};
+}
+function assignmentCohortChart(rows, range=null){
   if (!rows.length) return `<div class="chart-card"><div class="chart-title"><strong>Assignment Cohorts</strong></div><div class="empty">Chart unavailable.</div></div>`;
   const labels = rows.map(r => String(r.assignment_year));
   const options = chartCommonOptions(fmtCompactMoney);
+  if (range) { options.scales.y.suggestedMin = range.min; options.scales.y.suggestedMax = range.max; }
   return chartRegister("Assignment Cohorts", "selected horizon, grouped by assignment year", {
     type: "bar",
     data: {labels, datasets: [
       {label:"Actual path", data: rows.map(r => numeric(r.actual_total_pnl)||0), backgroundColor:theme.info, borderWidth:0, borderRadius:2},
-      {label:"Hold counterfactual", data: rows.map(r => numeric(r.counterfactual_total_pnl)||0), backgroundColor:theme.benchmark, borderWidth:0, borderRadius:2},
+      {label:"Hold counterfactual", data: rows.map(r => numeric(r.counterfactual_total_pnl)||0), backgroundColor:theme.counterfactual, borderWidth:0, borderRadius:2},
       {label:"Actual less hold", data: rows.map(r => numeric(r.delta_actual_minus_hold)||0), backgroundColor:rows.map(r => assignmentDeltaColor(r.delta_actual_minus_hold, r.assigned_capital)), borderWidth:0, borderRadius:2}
     ]},
     options
   });
 }
-function assignmentHorizonChart(rows){
+function assignmentHorizonChart(rows, range=null){
   if (!rows.length) return `<div class="chart-card"><div class="chart-title"><strong>Hold Exit Horizon</strong></div><div class="empty">Chart unavailable.</div></div>`;
-  const labels = rows.map(r => r.label);
+  const labels = rows.map(r => r.label === "To current" ? "Current" : r.label);
   const options = chartCommonOptions(fmtCompactMoney);
+  if (range) { options.scales.y.suggestedMin = range.min; options.scales.y.suggestedMax = range.max; }
   return chartRegister("Hold Exit Horizon", "same cohort filter; fixed windows require price history", {
     type: "bar",
     data: {labels, datasets: [
       {label:"Actual path", data: rows.map(r => numeric(r.actual_total_pnl)||0), backgroundColor:theme.info, borderWidth:0, borderRadius:2},
-      {label:"Hold counterfactual", data: rows.map(r => numeric(r.counterfactual_total_pnl)||0), backgroundColor:theme.benchmark, borderWidth:0, borderRadius:2},
+      {label:"Hold counterfactual", data: rows.map(r => numeric(r.counterfactual_total_pnl)||0), backgroundColor:theme.counterfactual, borderWidth:0, borderRadius:2},
       {label:"Actual less hold", data: rows.map(r => numeric(r.delta_actual_minus_hold)||0), backgroundColor:rows.map(r => assignmentDeltaColor(r.delta_actual_minus_hold, r.assigned_capital)), borderWidth:0, borderRadius:2}
     ]},
     options
-  }, `<div class="footnote">6M/12M/18M assume the assigned shares were sold at that post-assignment date. Lots without enough elapsed time or price history are excluded from that horizon.</div>`);
+  });
 }
 function assignmentComponentTable(summary){
   const rows = [
@@ -1428,7 +1513,7 @@ function renderAssignmentQuality(){
     ? "Comparison uses current prices/open-call caps as of the dashboard date."
     : `Hold scenario assumes sale ${assignmentHorizonLabel(appState.assignmentHorizon)} after each assignment; incomplete lots are excluded.`;
   $("assignment_quality").innerHTML = `
-    ${sectionHead("Assignment Quality Lab", "Actual wheel management versus a counterfactual hold of the assigned shares.")}
+    ${sectionHead("", "Actual wheel management versus a counterfactual hold of the assigned shares.")}
     <div class="toolbar">
       <label><span class="control-label">Assignment cohort</span><select id="assignmentYear">${years.map(y=>`<option value="${safe(y)}" ${String(y)===String(appState.assignmentYear)?"selected":""}>${safe(y==="all"?"Full period":y)}</option>`).join("")}</select></label>
       <label><span class="control-label">Hold exit horizon</span><select id="assignmentHorizon">${(controls.horizons || ["to_as_of"]).map(h=>`<option value="${safe(h)}" ${String(h)===String(appState.assignmentHorizon)?"selected":""}>${safe(assignmentHorizonLabel(h))}</option>`).join("")}</select></label>
@@ -1436,17 +1521,19 @@ function renderAssignmentQuality(){
     </div>
     <div class="grid metrics">
       ${card("Actual path P&L", fmtMoney(summary.actual_total_pnl), "Assigned put + post-assignment options + stock P&L", cls(summary.actual_total_pnl))}
-      ${card("Hold counterfactual", fmtMoney(summary.counterfactual_total_pnl), `${assignmentHorizonLabel(appState.assignmentHorizon)} net of redeployment cost`, cls(summary.counterfactual_total_pnl))}
+      ${card("Hold counterfactual", fmtMoney(summary.counterfactual_total_pnl), `${assignmentHorizonLabel(appState.assignmentHorizon)} net of redeployment cost`)}
       ${card("Wheel advantage", fmtMoney(summary.delta_actual_minus_hold), "Actual path minus hold counterfactual", assignmentDeltaCls(summary.delta_actual_minus_hold, summary))}
       ${card("Ticker win rate", fmtPct(summary.actual_beat_hold_rate), "Share of selected rows where wheel beat hold")}
     </div>
-    <div class="panel"><p>${safe(modeNote)} The hold counterfactual subtracts estimated redeployment income lost: assigned strike notional compounded at ${fmtPct(controls.opportunity_monthly_rate)} per month. Strike notional is cumulative context, not peak dollars held at one time.</p></div>
+    <div class="section-note" style="margin:12px 0 0">${safe(modeNote)} The hold counterfactual subtracts estimated redeployment income lost: assigned strike notional compounded at ${fmtPct(controls.opportunity_monthly_rate)} per month. Strike notional is cumulative context, not peak dollars held at one time.</div>
     <div style="height:12px"></div>
     <div class="grid two-even">${assignmentOutcomeChart(summary)}${assignmentTickerDeltaChart(tickerRows)}</div>
+    <div class="footnote">Actual is assigned-put premium plus post-assignment option cashflows and assigned-stock P&L. Hold is the assigned shares held to the selected horizon, less estimated redeployment income lost. Difference is actual less hold.</div>
     <div style="height:12px"></div>
     ${assignmentComponentTable(summary)}
     ${sectionHead("Cohorts and Horizons")}
-    <div class="grid two-even">${assignmentCohortChart(assignmentCohortRows())}${assignmentHorizonChart(horizonRows)}</div>
+    <div class="grid two-even">${(() => { const cohortRows = assignmentCohortRows(); const range = sharedPnlRange(cohortRows, horizonRows); return assignmentCohortChart(cohortRows, range) + assignmentHorizonChart(horizonRows, range); })()}</div>
+    <div class="footnote">Both charts share one scale. 6M/12M/18M assume the assigned shares were sold at that post-assignment date; lots without enough elapsed time or price history are excluded from that horizon.</div>
     ${sectionHead("Ticker Detail")}
     ${dataTable("assignment-tickers", tickerRows, [
       {key:"ticker",label:"Ticker",format:v=>`<strong>${safe(v)}</strong>`},
@@ -1537,22 +1624,33 @@ function expectancyTrendChart(){
   const cats=[...new Set(clean.map(r=>String(r.Category)))].sort();
   const datasets = cats.map((cat, i) => {
     const byYear = new Map(clean.filter(r => String(r.Category) === cat).map(r => [String(r.Year), numeric(r["Win rate"])]));
+    const lead = /option/i.test(cat);
+    const style = lead ? {color: theme.accent, dash: []}
+      : /chain/i.test(cat) ? {color: theme.info, dash: []}
+      : /stock/i.test(cat) ? {color: "#8d9bb2", dash: [6, 4]}
+      : {color: "#b8c4d6", dash: [2, 3]};
+    const color = style.color;
     return {
       label: cat,
       data: years.map(year => byYear.has(year) ? byYear.get(year) : null),
-      borderColor: colors[i % colors.length],
-      backgroundColor: colors[i % colors.length],
-      borderWidth: 3,
-      pointRadius: 3,
-      pointHoverRadius: 6,
-      tension: 0.2,
-      spanGaps: true
+      borderColor: color,
+      backgroundColor: color,
+      borderWidth: lead ? 2.5 : 1.5,
+      borderDash: style.dash,
+      clip: 6,
+      pointRadius: lead ? 3 : 2.5,
+      pointHoverRadius: 5,
+      tension: 0,
+      spanGaps: true,
+      order: lead ? 0 : 1
     };
   });
   const options = chartCommonOptions(fmtPct);
   options.scales.x.ticks.autoSkip = false;
   options.scales.y.min = 0;
   options.scales.y.max = 1;
+  options.scales.y.ticks.stepSize = 0.25;
+  options.layout = {padding: {top: 8}};
   return chartRegister("Win Rate by Year", "percentage of profitable trades", {type: "line", data: {labels: years, datasets}, options});
 }
 function renderPerformance(){
@@ -1629,13 +1727,13 @@ function renderDiagnostics(){
       <h3>IBKR import</h3>
       <p class="muted">Use this when Diagnostics shows a missing or deferred IBKR statement. It starts the import job; refresh data after it finishes.</p>
       <form id="importForm" method="post" action="/import?section=diagnostics">
-        <button class="primary" type="submit">Retry IBKR import</button>
+        <button class="secondary" type="submit">Retry IBKR import</button>
       </form>
     </div>
     <div class="grid metrics">
-      ${card("Actionable issues", fmtNum(sum.total_count || 0), "Warnings/errors requiring attention", (sum.total_count || 0) ? "neg" : "pos")}
+      ${card("Actionable issues", fmtNum(sum.total_count || 0), "Warnings/errors requiring attention", sum.severity === "error" ? "neg" : (sum.total_count || 0) ? "warn-text" : "", sum.severity === "error" ? "alert" : (sum.total_count || 0) ? "caution" : "")}
       ${card("Audit notes", fmtNum(aud.total_count || 0), "Expected classification notes")}
-      ${card("Current prices", `${safe(priced)}/${safe(required)}`, "Required pricing coverage", (required && priced < required) ? "neg" : "pos")}
+      ${card("Current prices", `${safe(priced)}/${safe(required)}`, "Required pricing coverage", (required && priced < required) ? "neg" : "")}
       ${card("Source rows", fmtNum(data.source.row_count), data.source.kind || "source")}
       ${card("Prices updated", fmtLocalDateTime(fresh.prices_updated_at), "Local browser time")}
       ${card("Payload generated", fmtLocalDateTime(data.generated_at), "Local browser time")}
@@ -1643,7 +1741,7 @@ function renderDiagnostics(){
     </div>
     ${sectionHead("Actionable Issues")}
     ${dataTable("issues", iss.issues || [], [
-      {key:"severity",label:"Severity"},
+      {key:"severity",label:"Severity",format:severityPill},
       {key:"category",label:"Category"},
       {key:"message",label:"Message"}
     ], {title:"Warnings and errors", wide:true})}
@@ -1677,7 +1775,7 @@ function renderDiagnostics(){
     ${sectionHead("Audit Notes")}
     <details><summary>Show ${fmtNum(aud.total_count || 0)} audit notes</summary><div style="height:10px"></div>${dataTable("audit-notes", (iss.audit_notes || []).slice(0,600), [
       {key:"category",label:"Category"},
-      {key:"severity",label:"Severity"},
+      {key:"severity",label:"Severity",format:severityPill},
       {key:"message",label:"Message"}
     ], {title:"Wheel audit notes", subtitle:"Expected non-wheel exclusions and classification notes.", wide:true})}</details>
     ${sectionHead("Capital Tail")}
@@ -1693,11 +1791,10 @@ function renderSettings(){
   const targetPct = fmtPctNumber(appState.targetReturn);
   const floorPct = fmtPctNumber(appState.targetFloor);
   $("settings").innerHTML = `
-    ${sectionHead("Settings")}
     <div class="grid two-even">
       <div class="panel">
         <h3>Monthly Target Band</h3>
-        <p class="muted">Negative months are red, positive months below the lower limit are yellow, months inside the target band are green, and months above the upper limit are blue. The upper limit is also used as the dashboard target.</p>
+        <p class="muted">Negative months are red, positive months below the floor are amber, months between the floor and the target are slate grey (on target), and months above the target are blue. The target is also used as the dashboard target.</p>
         <form id="targetSettingsForm" class="toolbar" style="align-items:end">
           <label>
             <span class="control-label">Lower band %</span>
@@ -1710,7 +1807,7 @@ function renderSettings(){
           <button class="primary" type="submit">Apply</button>
         </form>
         <div class="error" id="targetSettingsError" role="alert"></div>
-        <div class="footnote">Current target band: ${safe(fmtPct(targetFloor()))}-${safe(fmtPct(targetReturn()))}. Negative is red; 0-${safe(fmtPct(targetFloor()))} is yellow; above ${safe(fmtPct(targetReturn()))} is blue.</div>
+        <div class="footnote">Current band: floor ${safe(fmtPct(targetFloor()))}, target ${safe(fmtPct(targetReturn()))}. Below 0% is red; 0-${safe(fmtPct(targetFloor()))} is amber; ${safe(fmtPct(targetFloor()))}-${safe(fmtPct(targetReturn()))} is slate grey; above ${safe(fmtPct(targetReturn()))} is blue.</div>
       </div>
       <div class="panel">
         <h3>Display Basis</h3>
@@ -1722,7 +1819,7 @@ function renderSettings(){
 }
 function renderMethodology(){
   $("methodology").innerHTML = `
-    ${sectionHead("Methodology", "Same backend accounting as iOS, with web-only diagnostic breadth.")}
+    ${sectionHead("", "Same backend accounting as iOS, with web-only diagnostic breadth.")}
     <div class="grid two-even">
       <div class="panel"><h3>Source</h3><p>Production web and iOS read imported IBKR Flex data from Firestore. Streamlit remains the Google Sheets backup/control dashboard.</p><h3>Wheel scope</h3><p>Wheel P&L starts with assigned puts. Covered calls are included when backed by assignment-derived shares or valid covered-call roll replacements. Expected non-wheel exclusions are audit notes, not actionable issues.</p><h3>Realized option P&L</h3><p>Open options and continuing rolls remain outside realized P&L. Each linked roll carries premiums minus buybacks and fees forward; the full net result is recognized once at final close, expiration or assignment. Partial closures recognize only the quantity that ends.</p><h3>Active cycle</h3><p>The Dashboard target panel follows the nearest open option expiry cycle, while Monthly keeps closed calendar-month reporting and the future expiry table for reconciliation.</p></div>
       <div class="panel"><h3>Unrealized snapshot</h3><p>Current unrealized values are monitoring snapshots, not complete option mark-to-market accounting. Missing required prices suppress affected unrealized fields.</p><h3>Benchmarks</h3><p>Return metrics compare monthly strategy returns with aligned benchmark monthly series when coverage is complete.</p><h3>Refresh</h3><p>Refresh checks whether the IBKR source changed. If not, it updates current prices only and keeps the existing accounting pipeline.</p></div>
@@ -1924,6 +2021,16 @@ function restoreViewState(state){
     if (next) next.focus({preventScroll:true});
   }
 }
+function updateScrollCue(scroll){
+  const card = scroll && scroll.parentElement;
+  if (!card || !card.classList.contains("table-card")) return;
+  const more = scroll.scrollLeft + scroll.clientWidth < scroll.scrollWidth - 2;
+  card.classList.toggle("more-right", more);
+  if (more) card.style.setProperty("--cue-top", `${scroll.offsetTop}px`);
+}
+function updateScrollCues(){
+  document.querySelectorAll(".section.active .table-card > .table-scroll").forEach(updateScrollCue);
+}
 function layoutPinnedColumns(){
   // Tables that pin several columns need each one offset by the widths before it.
   // On phones only the first pinned column stays in place, to leave room for the data.
@@ -2071,6 +2178,7 @@ function render(){
     bindControls();
     initCharts();
     layoutPinnedColumns();
+    updateScrollCues();
     restoreViewState(viewState);
     floatHeadSource = null;
     updateFloatHead();
@@ -2105,13 +2213,14 @@ function initNav(){
     showActiveTab();
   }));
   $("nav").addEventListener("scroll", updateNavHint, {passive:true});
-  window.addEventListener("resize", () => { fitTopbar(); layoutPinnedColumns(); floatHeadSource = null; updateFloatHead(); });
+  window.addEventListener("resize", () => { fitTopbar(); layoutPinnedColumns(); updateScrollCues(); floatHeadSource = null; updateFloatHead(); });
   window.addEventListener("scroll", scheduleFloatHead, {passive:true});
   // Scroll events do not bubble, so table scrolling is observed in the capture phase.
   document.addEventListener("scroll", (event) => {
     const el = event.target;
     if (!el || !el.classList || !el.classList.contains("table-scroll")) return;
     el.classList.toggle("is-scrolled-x", el.scrollLeft > 0);
+    updateScrollCue(el);
     if (el === floatHeadSource) updateFloatHead();
   }, true);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTopbar);
