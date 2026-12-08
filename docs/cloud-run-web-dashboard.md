@@ -7,6 +7,8 @@
 The production web dashboard is a FastAPI entrypoint exposed through the
 `options-roi-web` Cloud Run service.
 
+Colours in charts and tables follow [dashboard-colour-rules.md](dashboard-colour-rules.md).
+
 ## Entrypoint
 
 ```bash
