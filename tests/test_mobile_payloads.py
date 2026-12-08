@@ -2030,3 +2030,50 @@ def test_mobile_config_matches_contract_fixture():
     expected = json.loads(fixture_path.read_text())
 
     assert config == expected
+
+
+def _covered_call_state(calls, inventory, price):
+    options = pd.DataFrame(
+        [
+            {"ticker": "ABC", "type": "Call", "strike": strike, "qty": qty, "expiration": expiry, "trans_date": "2026-04-01", "open_price": open_price}
+            for strike, qty, expiry, open_price in calls
+        ]
+    )
+    inv = pd.DataFrame(
+        [
+            {"ticker": "ABC", "buy_date": buy_date, "shares": shares, "cost_per_share": cost, "source": "stock_lot"}
+            for buy_date, shares, cost in inventory
+        ]
+    )
+    return SimpleNamespace(open_options=options, stock_prices={"ABC": price}, inv_df=inv, as_of=pd.Timestamp("2026-05-03"))
+
+
+def test_itm_covered_call_projection_adds_strike_minus_basis_not_intrinsic_loss():
+    # Shares bought at 45, call strike 50, stock at 60: the call earns its premium
+    # and the shares are sold at 50, so the projection is a gain (accounting rule 14).
+    state = _covered_call_state([(50.0, 1, "2026-05-24", 1.50)], [("2026-04-01", 100, 45.0)], 60.0)
+    row = build_open_option_short_rows(state)[0]
+    assert row["projected_pnl"] == pytest.approx(150.0 + 500.0)
+
+
+def test_itm_covered_call_projection_is_negative_only_below_cost_basis():
+    state = _covered_call_state([(50.0, 1, "2026-05-24", 1.50)], [("2026-04-01", 100, 55.0)], 60.0)
+    row = build_open_option_short_rows(state)[0]
+    assert row["projected_pnl"] == pytest.approx(150.0 - 500.0)
+
+
+def test_otm_covered_call_projection_is_open_premium():
+    state = _covered_call_state([(70.0, 1, "2026-05-24", 1.50)], [("2026-04-01", 100, 55.0)], 60.0)
+    row = build_open_option_short_rows(state)[0]
+    assert row["projected_pnl"] == pytest.approx(row["accounting_open_premium"]) == pytest.approx(150.0)
+
+
+def test_itm_covered_calls_share_inventory_oldest_lots_first():
+    state = _covered_call_state(
+        [(50.0, 1, "2026-05-24", 1.00), (52.0, 1, "2026-06-21", 2.00)],
+        [("2026-03-01", 100, 40.0), ("2026-04-01", 100, 48.0)],
+        60.0,
+    )
+    rows = {r["strike"]: r for r in build_open_option_short_rows(state)}
+    assert rows[50.0]["projected_pnl"] == pytest.approx(100.0 + (50.0 - 40.0) * 100)
+    assert rows[52.0]["projected_pnl"] == pytest.approx(200.0 + (52.0 - 48.0) * 100)

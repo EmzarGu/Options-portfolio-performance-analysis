@@ -134,7 +134,7 @@
       "accounting_open_premium": 150.0,
       "realized_premium_already_booked": 0.0,
       "strategy_premium_collected": 150.0,
-      "projected_pnl": -850.0,
+      "projected_pnl": 650.0,
       "covered_status": "covered",
       "risk_label": "In the money",
       "missing_price": false

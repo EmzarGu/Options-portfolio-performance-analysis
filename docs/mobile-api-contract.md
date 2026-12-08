@@ -104,7 +104,7 @@ Premium fields in `items` use explicit accounting names:
 - `accounting_open_premium`: signed deferred net option strategy balance, including every prior broker-linked roll credit/debit and fee. It is unrecognized while the chain is open and feeds projected P&L once; negative values are valid.
 - `realized_premium_already_booked`: compatibility field; zero for current IBKR builds because full continuing chain balances remain deferred until completion.
 - `strategy_premium_collected`: net strategy balance for the open quantity: `accounting_open_premium + realized_premium_already_booked`. Current IBKR builds have zero booked premium, so this equals the signed deferred balance.
-- `projected_pnl`: backend-computed expiry P&L for the open short contract: accounting open premium less current intrinsic value. Clients do not recompute it.
+- `projected_pnl`: backend-computed expiry P&L for the open short contract at today's stock price. Puts: accounting open premium less current intrinsic value (the assignment gap). Calls: accounting open premium plus, when the call is in the money, `(strike - cost basis)` for each covered assignment-derived share, matched to the oldest lots first (accounting rule 14). A call's intrinsic value is never counted as a loss; the projection is negative only when the strike is below the shares' cost basis. Clients do not recompute it. (In the example below, the META call covers assigned shares with a 505.00 basis: 605 + (510 - 505) * 100 = 1,105.)
 
 ```json
 {
@@ -314,7 +314,7 @@ Response:
       "accounting_open_premium": 605.0,
       "realized_premium_already_booked": 0.0,
       "strategy_premium_collected": 605.0,
-      "projected_pnl": -15.0,
+      "projected_pnl": 1105.0,
       "covered_status": "covered",
       "risk_label": "In the money",
       "missing_price": false

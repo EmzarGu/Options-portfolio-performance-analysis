@@ -19,6 +19,7 @@ from portfolio_backend.cycle_projection import (
     monthly_target_status as _monthly_target_status,
 )
 from portfolio_backend.issue_classification import classify_backend_issue
+from portfolio_backend.performance import itm_call_stock_pnl_by_row
 from portfolio_backend.serializers import json_safe
 from portfolio_backend.tables import build_assigned_holdings_frame, build_open_option_shorts_frame
 
@@ -1626,6 +1627,14 @@ def build_open_option_short_rows(state, *, sort: str = "moneyness_risk", limit: 
     sequences = _lot_sequences(open_options)
     inventory = getattr(state, "inv_df", pd.DataFrame())
     as_of = getattr(state, "as_of", None)
+    row_prices = {}
+    if "current_price" in enriched.columns:
+        for _, price_row in enriched.iterrows():
+            ticker_key = str(price_row.get("ticker") or "").upper().strip()
+            price_value = _number(price_row.get("current_price"))
+            if ticker_key and price_value is not None:
+                row_prices[ticker_key] = price_value
+    itm_call_stock_pnl = itm_call_stock_pnl_by_row(enriched, inventory, row_prices)
 
     rows = []
     for source_index, row in enriched.iterrows():
@@ -1659,12 +1668,14 @@ def build_open_option_short_rows(state, *, sort: str = "moneyness_risk", limit: 
             realized_premium_already_booked = strategy_premium_collected - accounting_open_premium
         projected_pnl = None
         if not missing_price and accounting_open_premium is not None and strike is not None and quantity is not None:
-            intrinsic_per_share = (
-                max(current_price - strike, 0.0)
-                if option_type.lower() == "call"
-                else max(strike - current_price, 0.0)
-            )
-            projected_pnl = accounting_open_premium - intrinsic_per_share * abs(quantity) * CONTRACT_MULTIPLIER
+            if option_type.lower() == "call":
+                # Accounting rule 14: an ITM covered call earns its full premium and sells
+                # assignment-derived shares at the strike, so the projection adds
+                # strike minus cost basis, never the call's intrinsic value as a loss.
+                projected_pnl = accounting_open_premium + itm_call_stock_pnl.get(source_index, 0.0)
+            else:
+                intrinsic_per_share = max(strike - current_price, 0.0)
+                projected_pnl = accounting_open_premium - intrinsic_per_share * abs(quantity) * CONTRACT_MULTIPLIER
 
         rows.append(
             {

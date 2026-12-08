@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Hashable, List, Optional
 
 import numpy as np
 import pandas as pd
@@ -142,6 +142,62 @@ def calculate_option_cycle_unrealized_components(
         "stock_unrealized": float(stock_unrealized),
         "total_unrealized": float(total_unrealized),
     }
+
+
+def itm_call_stock_pnl_by_row(
+    options: pd.DataFrame,
+    inventory: pd.DataFrame,
+    prices: Dict[str, Any],
+) -> Dict[Hashable, float]:
+    """Projected assigned-stock P&L for each open ITM covered call, keyed by frame index.
+
+    Mirrors ``_itm_call_assignment_stock_pnl`` (accounting rule 14): an ITM
+    call disposes of assignment-derived shares at its strike, so the stock
+    result is ``strike - cost basis`` per covered share. Calls take the oldest
+    lots first, earliest expiry and lowest strike first. Shares without
+    assignment-derived inventory contribute zero. OTM calls are not listed.
+    """
+
+    if options is None or options.empty:
+        return {}
+    calls: List[tuple] = []
+    for idx, row in options.iterrows():
+        if str(row.get("type") or "").strip().lower() != "call":
+            continue
+        ticker = str(row.get("ticker") or "").upper().strip()
+        strike = _number(row.get("strike"))
+        qty = abs(_number(row.get("qty")) or 0.0)
+        px = _number((prices or {}).get(ticker))
+        if not ticker or strike is None or qty == 0 or px is None or px <= strike:
+            continue
+        expiration = pd.to_datetime(row.get("expiration"), errors="coerce")
+        calls.append((ticker, pd.Timestamp.max if pd.isna(expiration) else expiration, float(strike), int(round(qty)), idx))
+    if not calls:
+        return {}
+
+    inv_by_ticker: Dict[str, List[OpenLot]] = defaultdict(list)
+    for lot in _inventory_lots_from_frame(inventory, {c[0] for c in calls}):
+        inv_by_ticker[lot.ticker].append(
+            OpenLot(ticker=lot.ticker, buy_date=lot.buy_date, shares_remaining=int(lot.shares_remaining), cost_per_share=float(lot.cost_per_share))
+        )
+    for lots in inv_by_ticker.values():
+        lots.sort(key=lambda lot: pd.Timestamp.max if pd.isna(lot.buy_date) else lot.buy_date)
+
+    out: Dict[Hashable, float] = {}
+    for ticker, _expiration, strike, qty, idx in sorted(calls, key=lambda c: (c[0], c[1], c[2])):
+        queue = inv_by_ticker.get(ticker, [])
+        shares_needed = qty * CONTRACT_MULTIPLIER
+        total = 0.0
+        while shares_needed > 0 and queue:
+            inv_lot = queue[0]
+            use = min(shares_needed, inv_lot.shares_remaining)
+            total += (strike - inv_lot.cost_per_share) * use
+            inv_lot.shares_remaining -= use
+            shares_needed -= use
+            if inv_lot.shares_remaining <= 0:
+                queue.pop(0)
+        out[idx] = float(total)
+    return out
 
 
 def _itm_call_assignment_stock_pnl(
