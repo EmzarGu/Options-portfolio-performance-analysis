@@ -20,7 +20,7 @@ async function readDecisionLabResponse(response){
 """
 
 BASE_CSS = """
-:root{color-scheme:dark;--color-bg:#020509;--color-surface:#101a29;--color-surface-raised:#182539;--color-surface-muted:#080e18;--color-border:#26374f;--color-border-strong:#364b6b;--color-row-line:#1c2a3e;--color-text:#edf3fb;--color-text-2:#c3cfe0;--color-text-muted:#b8c4d6;--color-accent:#45d2c5;--color-positive:#7ee092;--color-negative:#ff6f78;--color-attention:#f6c25b;--color-info:#7aa7ff;--color-neutral:#b8c4d6;--color-on-target:#5c7396;--text-positive:#94eca6;--text-negative:#ff8a92;--text-info:#94b9ff;--color-benchmark:#b8c2cc;--color-series:#7f93b5;--color-counterfactual:#5d6b80;--band-negative:var(--color-negative);--band-below:var(--color-attention);--band-target:var(--color-on-target);--band-above:var(--color-info);--risk-itm:var(--color-negative);--risk-near:var(--color-attention);--risk-otm:var(--color-info);--priority-high:var(--color-negative);--priority-medium:var(--color-attention);--priority-low:var(--color-info);--status-current:var(--color-accent);--radius-control:8px;--radius-panel:12px;--card-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 12px 30px rgba(0,0,0,.7);--font-sans:"Inter Variable","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--bg:var(--color-bg);--panel:var(--color-surface);--panel2:var(--color-surface-raised);--line:var(--color-border);--muted:var(--color-text-muted);--text:var(--color-text);--accent:var(--color-accent);--accent2:var(--color-positive);--warn:var(--color-attention);--bad:var(--color-negative);--good:var(--color-positive);--shadow:var(--card-shadow)}
+:root{color-scheme:dark;--color-bg:#020509;--color-surface:#101a29;--color-surface-raised:#182539;--color-surface-muted:#080e18;--color-border:#26374f;--color-border-strong:#364b6b;--color-row-line:#1c2a3e;--color-text:#edf3fb;--color-text-2:#c3cfe0;--color-text-muted:#b8c4d6;--color-accent:#45d2c5;--color-positive:#7ee092;--color-negative:#ff6f78;--color-attention:#f6c25b;--color-info:#7aa7ff;--color-neutral:#b8c4d6;--color-on-target:#7ee092;--text-positive:#94eca6;--text-negative:#ff8a92;--text-info:#94b9ff;--color-benchmark:#b8c2cc;--color-series:#7f93b5;--color-counterfactual:#8d9bb2;--band-negative:var(--color-negative);--band-below:var(--color-attention);--band-target:var(--color-on-target);--band-above:var(--color-info);--risk-itm:var(--color-negative);--risk-near:var(--color-attention);--risk-otm:var(--color-info);--priority-high:var(--color-negative);--priority-medium:var(--color-attention);--priority-low:var(--color-info);--status-current:var(--color-accent);--radius-control:8px;--radius-panel:12px;--card-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 12px 30px rgba(0,0,0,.7);--font-sans:"Inter Variable","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--bg:var(--color-bg);--panel:var(--color-surface);--panel2:var(--color-surface-raised);--line:var(--color-border);--muted:var(--color-text-muted);--text:var(--color-text);--accent:var(--color-accent);--accent2:var(--color-positive);--warn:var(--color-attention);--bad:var(--color-negative);--good:var(--color-positive);--shadow:var(--card-shadow)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 var(--font-sans);font-feature-settings:"cv05" 1}
 a{color:var(--accent)}button,input{font:inherit}.login{max-width:520px;margin:14vh auto;padding:32px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-panel);box-shadow:var(--shadow)}
 .login h1{margin:0 0 8px;font-size:32px;font-weight:650;letter-spacing:-.02em}.login p{color:var(--muted)}.login input{width:100%;padding:13px 14px;background:var(--color-surface-muted);color:var(--text);border:1px solid var(--line);border-radius:var(--radius-control);margin:12px 0}
@@ -107,7 +107,7 @@ h2{font-size:21px;font-weight:650;letter-spacing:-.01em;margin:22px 0 10px}h3{fo
 .risk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}.risk-card{background:var(--panel3);border:1px solid var(--line2);border-radius:var(--radius-panel);padding:12px}.risk-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.risk-title{font-weight:650}.risk-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-top:8px;color:var(--muted);font-size:12px}.pill{display:inline-flex;align-items:center;justify-content:flex-start;gap:6px;flex:0 0 auto;max-width:150px;min-height:22px;line-height:1.05;font-size:12px;border-radius:var(--radius-control);padding:3px 0;background:transparent;color:var(--color-text-2);font-weight:500;white-space:nowrap}.pill::before{content:"";width:8px;height:8px;border-radius:50%;flex:0 0 auto;background:var(--marker,var(--color-text-muted))}.pill.high,.pill.bad{--marker:var(--color-negative);color:var(--text-negative);font-weight:600}.pill.medium,.pill.warn{--marker:var(--color-attention)}.pill.low,.pill.blue{--marker:var(--color-info)}.pill.good{--marker:var(--color-positive)}
 .chart-card{background:var(--panel3);border:1px solid var(--line2);border-radius:var(--radius-panel);box-shadow:var(--card-shadow);padding:14px;min-width:0;overflow:hidden}.chart-title{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}.chart-title strong{font-size:16px;font-weight:600}.chart-title .muted{font-size:13px}.chart-wrap{height:310px;position:relative;min-width:0}.chart-canvas{width:100%!important;height:100%!important}.chart{width:100%;height:285px;display:block}.chart text{fill:var(--color-text-2);font-size:15px;font-weight:500}.axis{stroke:var(--color-border-strong);stroke-width:1.2}.grid-line{stroke:var(--color-border);stroke-width:1}.line{fill:none;stroke-width:3}.bar-pos{fill:var(--color-positive)}.bar-neg{fill:var(--color-negative)}.bar-label{fill:var(--color-text-2);font-size:12px;font-weight:600}.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.legend-item{font-size:13px;color:var(--muted);display:inline-flex;gap:6px;align-items:center}.legend-swatch{width:11px;height:11px;border-radius:2px}.chart-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;color:var(--color-text-2)!important;font-size:13px;font-weight:500}.chart-legend span{display:inline-flex;align-items:center;gap:6px;color:var(--color-text-2)!important}.chart-legend i{display:inline-block;width:12px;height:12px;border-radius:2px}.chart-legend i.line{width:16px;height:0;border-radius:0;border-top:2px solid currentColor;background:none!important}.chart-legend i.line.dashed{border-top-style:dashed}
 .note-list{display:grid;gap:8px}.note-rows{list-style:none;margin:0;padding:4px 14px;background:var(--panel3);border:1px solid var(--line2);border-radius:var(--radius-panel)}.note-rows li{display:flex;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--color-row-line)}.note-rows li:last-child{border-bottom:0}.note-rows .pill{min-width:84px}.note{border-left:3px solid var(--accent);background:var(--panel3);border-radius:var(--radius-control);padding:10px 12px}.note strong{display:block}details{border:1px solid var(--line2);border-radius:var(--radius-panel);padding:12px;background:var(--panel3)}summary{cursor:pointer;font-weight:600}.footnote{font-size:12px;color:var(--muted);margin-top:8px}
-.waterfall{display:grid;gap:8px}.water-row{display:grid;grid-template-columns:210px minmax(140px,1fr) 112px;gap:10px;align-items:center}.water-row>strong{font-weight:500}.water-row>.mono{font-weight:600}.bar-track{height:18px;border-radius:999px;background:var(--color-surface-muted);overflow:hidden}.bar{height:100%;border-radius:999px}.bar.pos{background:var(--green)}.bar.neg{background:var(--red)}.bar.warn-text{background:var(--amber)}.bar.blue{background:var(--blue)}
+.waterfall{display:grid;gap:8px}.water-row{display:grid;grid-template-columns:210px minmax(140px,1fr) 112px;gap:10px;align-items:center}.water-row>strong{font-weight:500}.water-row>.mono{font-weight:600}.bar-track{height:18px;border-radius:999px;background:var(--color-surface-muted);overflow:hidden}.bar{height:100%;border-radius:999px}.bar.pos{background:var(--green)}.bar.neg{background:var(--red)}.bar.warn-text{background:var(--amber)}.bar.blue{background:var(--blue)}.bar.neutral{background:var(--color-counterfactual)}
 .option-controls{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:0 0 14px;padding:12px 14px;background:var(--panel3);border:1px solid var(--line2);border-radius:var(--radius-panel);box-shadow:var(--card-shadow)}.option-status{color:var(--muted);font-size:13px}.action-btn{border:1px solid var(--color-border-strong);border-radius:var(--radius-control);background:transparent;color:var(--text);font-weight:500;padding:9px 12px;cursor:pointer;white-space:nowrap}.action-btn:disabled{opacity:.55;cursor:wait}
 .candidate-card{padding:14px;border:1px solid var(--line2);border-radius:var(--radius-panel);background:var(--panel3);box-shadow:var(--card-shadow)}.candidate-action{font-size:18px;font-weight:650}.state-title{margin-top:12px;color:var(--muted);font-weight:600;text-transform:uppercase;font-size:12px;letter-spacing:.04em}.state-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:7px;margin:6px 0 12px}.candidate-mini{padding:7px 9px;border-radius:var(--radius-control);background:transparent;border:1px solid var(--line2);min-width:0}.candidate-mini.wide{grid-column:span 2}.candidate-mini b{display:block;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.candidate-mini span{display:block;overflow:hidden;text-overflow:ellipsis}
 .loading-panel{min-height:220px;display:grid;place-items:center;text-align:center}.loading-panel h2{margin:0 0 8px}.loading-panel p{margin:0;color:var(--muted)}.retry-load{margin-top:14px}
@@ -209,9 +209,9 @@ const theme = {
   positive: cssColor("--color-positive", "#7ee092"),
   neutral: cssColor("--color-neutral", "#b8c4d6"),
   benchmark: cssColor("--color-benchmark", "#b8c2cc"),
-  onTarget: cssColor("--color-on-target", "#5c7396"),
+  onTarget: cssColor("--color-on-target", "#7ee092"),
   series: cssColor("--color-series", "#7f93b5"),
-  counterfactual: cssColor("--color-counterfactual", "#5d6b80"),
+  counterfactual: cssColor("--color-counterfactual", "#8d9bb2"),
   surfaceRaised: cssColor("--color-surface-raised", "#182539"),
   borderStrong: cssColor("--color-border-strong", "#364b6b"),
   text: cssColor("--color-text", "#edf3fb"),
@@ -678,6 +678,8 @@ function barChart(title, rows, xKey, yKey){
   if (!clean.length) return `<div class="chart-card"><div class="chart-title"><strong>${safe(title)}</strong></div><div class="empty">Chart unavailable for the selected range.</div></div>`;
   const labels = clean.map(r => dateLabel(get(r,xKey)));
   const values = clean.map(r => numeric(get(r,yKey)) || 0);
+  const monthReturn = new Map(monthlyRows().map(r => [fmtDate(r.month).slice(0, 7), numeric(r.return_roac)]));
+  const barColors = clean.map((r, i) => { const ret = monthReturn.get(fmtDate(get(r,xKey)).slice(0, 7)); return ret === undefined || ret === null ? (values[i] >= 0 ? theme.positive : theme.negative) : returnBandColor(ret); });
   const options = chartCommonOptions(fmtCompactMoney);
   options.plugins.legend.display = false;
   options.scales.x.offset = true;
@@ -690,7 +692,7 @@ function barChart(title, rows, xKey, yKey){
       datasets: [{
         label: "P&L",
         data: values,
-        backgroundColor: values.map(v => v >= 0 ? theme.series : theme.negative),
+        backgroundColor: barColors,
         borderWidth: 0,
         borderRadius: 4,
         categoryPercentage: 0.72,
@@ -699,13 +701,26 @@ function barChart(title, rows, xKey, yKey){
       }]
     },
     options
-  });
+  }, monthlyBandLegend());
+}
+// One colour rule for every monthly chart: red loss, amber below floor, green floor to target, blue above target.
+function returnBandColor(value, floor=targetFloor(), target=targetReturn()){
+  const v = numeric(value);
+  if (v === null) return theme.textMuted;
+  if (v < 0) return theme.negative;
+  if (numeric(floor) === null || numeric(target) === null) return theme.positive;
+  return v < floor ? theme.attention : v <= target ? theme.onTarget : theme.info;
+}
+function monthlyBandLegend(){
+  const floor = targetFloor(), target = targetReturn();
+  return `<div class="chart-legend"><span><i style="background:var(--band-negative)"></i>Negative</span><span><i style="background:var(--band-below)"></i>0-${safe(fmtPct(floor))}</span><span><i style="background:var(--band-target)"></i>On target ${safe(fmtPct(floor))}-${safe(fmtPct(target))}</span><span><i style="background:var(--band-above)"></i>Above target</span></div>`;
 }
 function monthlyPnlBarChart(title, rows){
   const clean=(rows || []).filter(r=>displayMonthPnl(r)!==null);
   if (!clean.length) return `<div class="chart-card"><div class="chart-title"><strong>${safe(title)}</strong></div><div class="empty">Chart unavailable for the selected range.</div></div>`;
   const labels = clean.map(r => dateLabel(r.month || r.Date));
   const values = clean.map(r => displayMonthPnl(r) || 0);
+  const barColors = clean.map((r, i) => displayMonthReturn(r) === null ? (values[i] >= 0 ? theme.positive : theme.negative) : returnBandColor(displayMonthReturn(r)));
   const options = chartCommonOptions(fmtCompactMoney);
   options.layout = {padding: {right: monthlyLabelRoom()}};
   options.plugins.legend.display = false;
@@ -719,7 +734,7 @@ function monthlyPnlBarChart(title, rows){
       datasets: [{
         label: "P&L",
         data: values,
-        backgroundColor: values.map(v => v >= 0 ? theme.series : theme.negative),
+        backgroundColor: barColors,
         borderWidth: 0,
         borderRadius: 4,
         categoryPercentage: 0.72,
@@ -739,7 +754,7 @@ function monthlyReturnTargetChart(title, rows){
   const values = clean.map(r => displayMonthReturn(r) || 0);
   const target = targetReturn();
   const floor = targetFloor();
-  const bandColor = (value) => value < 0 ? theme.negative : value < floor ? theme.attention : value <= target ? theme.onTarget : theme.info;
+  const bandColor = (value) => returnBandColor(value, floor, target);
   const targetBandPlugin = {
     id: "targetBands",
     beforeDatasetsDraw(chart, args, opts) {
@@ -941,7 +956,8 @@ function activeCycleWaterfall(c){
   const max = Math.max(...parts.map(p => Math.abs(numeric(p[1]) || 0)), 1);
   const returnTone = bandTone(c.projected_return_roac, c.target_floor ?? targetFloor(), c.target_return ?? targetReturn());
   return `<div class="waterfall" style="margin-top:12px">${parts.map(([label,value]) => {
-    let tone = (numeric(value) || 0) < 0 ? "neg" : "pos";
+    let tone = cls(value);
+    if (label === "Target P&L") tone = "neutral";
     if (label === "Projected cycle P&L") tone = returnTone;
     if (label === "Remaining") tone = (numeric(value) || 0) > 0 ? "warn-text" : "blue";
     return `<div class="water-row"><strong>${safe(label)}</strong><div class="bar-track"><div class="bar ${tone}" style="width:${Math.max(4, Math.abs(numeric(value) || 0) / max * 100)}%"></div></div><div class="mono ${tone}">${fmtMoney(value)}</div></div>`;
@@ -1039,7 +1055,7 @@ function candidateTable(rows, status={}, tableKey=""){
     {key:"exercise_result",label:"If exercised",format:fmtMoney,num:true,className:cls},
     {key:"no_exercise_result",label:"If not exercised",format:fmtMoney,num:true,className:cls},
     {key:"upside_left",label:"Added upside room",format:fmtMoney,num:true,className:cls},
-    {key:"upside_foregone",label:"Current price above strike",format:fmtMoney,num:true,className:cls},
+    {key:"upside_foregone",label:"Current price above strike",format:fmtMoney,num:true,className:v=>(numeric(v)||0)>0?"warn-text":"neutral"},
     {key:"exercise_probability",label:"Delta exercise proxy",format:v=>numeric(v)===null?"n/a":`${(Math.abs(Number(v))*100).toFixed(1)}%`,num:true},
     {key:"delta",label:"Delta/risk",format:v=>numeric(v)===null?"n/a":Math.abs(Number(v)).toFixed(2),num:true},
     {key:"liquidity",label:"Liquidity"},
@@ -1066,22 +1082,35 @@ function decisionStrikeQuality(){
   const qualityValues = [...putRows, ...callRows].map(r => numeric(r.lifecycle_pnl) || 0);
   const qualityRange = {min: Math.min(0, ...qualityValues), max: Math.max(0, ...qualityValues)};
   return `<div class="grid two-even">
-    ${strikeQualityChart("Put Entry Quality", putRows, qualityRange)}
-    ${strikeQualityChart("Call / Exit Quality", callRows, qualityRange)}
+    ${strikeQualityChart("Put Entry Quality", putRows, qualityRange, PUT_TARGET_RISK)}
+    ${strikeQualityChart("Call / Exit Quality", callRows, qualityRange, null)}
   </div><div style="height:12px"></div><div class="grid">
     ${strikeQualityTable("Put risk bucket lifecycle", putRows)}
     ${strikeQualityTable("Call risk bucket lifecycle", callRows)}
   </div>`;
 }
-function strikeQualityChart(title, rows, range=null, color=theme.series){
+const PUT_TARGET_RISK = {min: 0.15, max: 0.25};
+function bucketBounds(label){
+  const nums = String(label || "").match(/[0-9.]+/g) || [];
+  const v = nums.map(n => Number(n) / 100);
+  if (/^<=?/.test(label)) return {lo: 0, hi: v[0]};
+  if (/^>/.test(label)) return {lo: v[0], hi: 1};
+  return {lo: v[0], hi: v[1]};
+}
+function bucketInRange(label, band){
+  if (!band) return true;
+  const b = bucketBounds(label);
+  return b.lo >= band.min - 1e-9 && b.hi <= band.max + 1e-9;
+}
+function strikeQualityChart(title, rows, range=null, band=PUT_TARGET_RISK){
   const options = chartCommonOptions(fmtCompactMoney);
   options.plugins.legend.display = false;
   if (range) { options.scales.y.suggestedMin = range.min; options.scales.y.suggestedMax = range.max; }
   return chartRegister(title, "Lifecycle P&L by risk bucket", {
     type:"bar",
-    data:{labels:(rows || []).map(r=>r.bucket),datasets:[{label:"Lifecycle P&L",data:(rows || []).map(r=>numeric(r.lifecycle_pnl)===null?null:r.lifecycle_pnl),backgroundColor:(rows || []).map(r=>(numeric(r.lifecycle_pnl)||0)>=0?color:theme.negative),borderWidth:0,borderRadius:4}]},
+    data:{labels:(rows || []).map(r=>r.bucket),datasets:[{label:"Lifecycle P&L",data:(rows || []).map(r=>numeric(r.lifecycle_pnl)===null?null:r.lifecycle_pnl),backgroundColor:(rows || []).map(r=>(numeric(r.lifecycle_pnl)||0)<0?theme.negative:bucketInRange(r.bucket, band)?theme.positive:theme.attention),borderWidth:0,borderRadius:4}]},
     options
-  });
+  }, band ? `<div class="chart-legend"><span><i style="background:var(--color-positive)"></i>In target range ${Math.round(band.min*100)}-${Math.round(band.max*100)}%</span><span><i style="background:var(--color-attention)"></i>Outside range</span><span><i style="background:var(--color-negative)"></i>Loss</span></div>` : `<div class="chart-legend"><span><i style="background:var(--color-positive)"></i>Profit</span><span><i style="background:var(--color-negative)"></i>Loss</span></div>`);
 }
 function strikeQualityTable(title, rows){
   return dataTable(title.toLowerCase().replaceAll(" ","-"), rows || [], [
@@ -1232,7 +1261,7 @@ function renderMonthly(){
       {key:"projected_cycle_pnl",label:"Projected cycle P&L",format:fmtMoney,num:true,className:cls},
       {key:"target_pnl",label:"Target P&L",format:fmtMoney,num:true},
       {key:"remaining_to_target",label:"Remaining",format:fmtMoney,num:true,className:(v)=>numeric(v)>0?"warn-text":"blue"},
-      {key:"projected_return_roac",label:"Projected RoAC",format:fmtPct,num:true}
+      {key:"projected_return_roac",label:"Projected RoAC",format:fmtPct,num:true,className:v=>bandTone(v, targetFloor(), targetReturn())}
     ], {title:"Future expiry months", small:true})}
   `;
 }
@@ -1398,7 +1427,7 @@ function assignmentOutcomeChart(summary){
   const options = chartCommonOptions(fmtCompactMoney);
   options.plugins.legend.display = false;
   const rows = [
-    {label:"Actual", value:summary.actual_total_pnl, color:theme.info},
+    {label:"Actual", value:summary.actual_total_pnl, color:theme.accent},
     {label:"Hold", value:summary.counterfactual_total_pnl, color:theme.counterfactual},
     {label:"Difference", value:summary.delta_actual_minus_hold, color:assignmentDeltaColor(summary.delta_actual_minus_hold, summary.assigned_capital)}
   ];
@@ -1435,7 +1464,7 @@ function assignmentCohortChart(rows, range=null){
   return chartRegister("Assignment Cohorts", "selected horizon, grouped by assignment year", {
     type: "bar",
     data: {labels, datasets: [
-      {label:"Actual path", data: rows.map(r => numeric(r.actual_total_pnl)||0), backgroundColor:theme.info, borderWidth:0, borderRadius:2},
+      {label:"Actual path", data: rows.map(r => numeric(r.actual_total_pnl)||0), backgroundColor:theme.accent, borderWidth:0, borderRadius:2},
       {label:"Hold counterfactual", data: rows.map(r => numeric(r.counterfactual_total_pnl)||0), backgroundColor:theme.counterfactual, borderWidth:0, borderRadius:2},
       {label:"Actual less hold", data: rows.map(r => numeric(r.delta_actual_minus_hold)||0), backgroundColor:rows.map(r => assignmentDeltaColor(r.delta_actual_minus_hold, r.assigned_capital)), borderWidth:0, borderRadius:2}
     ]},
@@ -1450,7 +1479,7 @@ function assignmentHorizonChart(rows, range=null){
   return chartRegister("Hold Exit Horizon", "same cohort filter; fixed windows require price history", {
     type: "bar",
     data: {labels, datasets: [
-      {label:"Actual path", data: rows.map(r => numeric(r.actual_total_pnl)||0), backgroundColor:theme.info, borderWidth:0, borderRadius:2},
+      {label:"Actual path", data: rows.map(r => numeric(r.actual_total_pnl)||0), backgroundColor:theme.accent, borderWidth:0, borderRadius:2},
       {label:"Hold counterfactual", data: rows.map(r => numeric(r.counterfactual_total_pnl)||0), backgroundColor:theme.counterfactual, borderWidth:0, borderRadius:2},
       {label:"Actual less hold", data: rows.map(r => numeric(r.delta_actual_minus_hold)||0), backgroundColor:rows.map(r => assignmentDeltaColor(r.delta_actual_minus_hold, r.assigned_capital)), borderWidth:0, borderRadius:2}
     ]},
@@ -1467,7 +1496,7 @@ function assignmentComponentTable(summary){
   return dataTable("assignment-components", rows, [
     {key:"component",label:"Component"},
     {key:"actual",label:"Actual path",format:v=>typeof v === "number" ? fmtMoney(v) : safe(v),num:true,className:cls},
-    {key:"hold",label:"Hold counterfactual",format:v=>typeof v === "number" ? fmtMoney(v) : safe(v),num:true,className:cls},
+    {key:"hold",label:"Hold counterfactual",format:v=>typeof v === "number" ? fmtMoney(v) : safe(v),num:true},
     {key:"note",label:"Interpretation"}
   ], {title:"P&L construction", subtitle:"How the selected figures are built.", compact:true, count:false});
 }
@@ -1543,7 +1572,7 @@ function renderAssignmentQuality(){
       {key:"call_cashflow_pnl",label:"Call cashflows",format:fmtMoney,num:true,className:cls},
       {key:"actual_stock_pnl",label:"Stock P&L",format:fmtMoney,num:true,className:cls},
       {key:"actual_total_pnl",label:"Actual total",format:fmtMoney,num:true,className:cls},
-      {key:"counterfactual_total_pnl",label:"Hold total",format:fmtMoney,num:true,className:cls},
+      {key:"counterfactual_total_pnl",label:"Hold total",format:fmtMoney,num:true},
       {key:"delta_actual_minus_hold",label:"Wheel advantage",format:fmtMoney,num:true,className:assignmentDeltaCls},
       {key:"delta_roi",label:"Advantage / notional",format:fmtPct,num:true,className:(v,row)=>assignmentDeltaCls(row.delta_actual_minus_hold,row)},
       {key:"decision_read",label:"Read",format:assignmentDecisionPill}
@@ -1557,7 +1586,7 @@ function renderAssignmentQuality(){
       {key:"assignment_strike",label:"Basis",format:v=>fmtMoney(v,2),num:true},
       {key:"current_price",label:"Price",format:v=>fmtMoney(v,2),num:true},
       {key:"open_call_min_strike",label:"Call strike",format:v=>fmtMoney(v,2),num:true},
-      {key:"cap_drag",label:"Cap drag",format:fmtMoney,num:true,className:cls}
+      {key:"cap_drag",label:"Cap drag",format:fmtMoney,num:true,className:v=>(numeric(v)||0)>0?"warn-text":"neutral"}
     ], {title:"Covered-call cap drag", small:true})}
     ${sectionHead("Assignment Event Detail")}
     ${dataTable("assignment-lots", eventRows, [
@@ -1571,8 +1600,8 @@ function renderAssignmentQuality(){
       {key:"months_held",label:"Months",format:v=>fmtDec(v,1),num:true},
       {key:"opportunity_cost",label:"Redeploy cost",format:fmtMoney,num:true},
       {key:"actual_total_pnl",label:"Actual total",format:fmtMoney,num:true,className:cls},
-      {key:"counterfactual_before_opportunity",label:"Gross hold",format:fmtMoney,num:true,className:cls},
-      {key:"counterfactual_total_pnl",label:"Hold total",format:fmtMoney,num:true,className:cls},
+      {key:"counterfactual_before_opportunity",label:"Gross hold",format:fmtMoney,num:true},
+      {key:"counterfactual_total_pnl",label:"Hold total",format:fmtMoney,num:true},
       {key:"delta_actual_minus_hold",label:"Wheel advantage",format:fmtMoney,num:true,className:assignmentDeltaCls},
       {key:"decision_read",label:"Read",format:assignmentDecisionPill}
     ], {title:"Assignment events", subtitle:"Identical contracts are grouped so repeated rows become one event.", wide:true, maxHeight:620})}
@@ -1823,6 +1852,7 @@ function renderMethodology(){
     <div class="grid two-even">
       <div class="panel"><h3>Source</h3><p>Production web and iOS read imported IBKR Flex data from Firestore. Streamlit remains the Google Sheets backup/control dashboard.</p><h3>Wheel scope</h3><p>Wheel P&L starts with assigned puts. Covered calls are included when backed by assignment-derived shares or valid covered-call roll replacements. Expected non-wheel exclusions are audit notes, not actionable issues.</p><h3>Realized option P&L</h3><p>Open options and continuing rolls remain outside realized P&L. Each linked roll carries premiums minus buybacks and fees forward; the full net result is recognized once at final close, expiration or assignment. Partial closures recognize only the quantity that ends.</p><h3>Active cycle</h3><p>The Dashboard target panel follows the nearest open option expiry cycle, while Monthly keeps closed calendar-month reporting and the future expiry table for reconciliation.</p></div>
       <div class="panel"><h3>Unrealized snapshot</h3><p>Current unrealized values are monitoring snapshots, not complete option mark-to-market accounting. Missing required prices suppress affected unrealized fields.</p><h3>Benchmarks</h3><p>Return metrics compare monthly strategy returns with aligned benchmark monthly series when coverage is complete.</p><h3>Refresh</h3><p>Refresh checks whether the IBKR source changed. If not, it updates current prices only and keeps the existing accounting pipeline.</p></div>
+      <div class="panel"><h3>Colour key</h3><p>Colour means news, not the sign of a number.</p><ul class="colour-key"><li><span class="pos">Green</span> good news: a gain, a month on target, a put inside the 15-25% target range.</li><li><span class="neg">Red</span> bad news: a loss or a negative month.</li><li><span class="warn-text">Amber</span> caution: below the monthly floor, outside the target range, or a cost such as cap drag.</li><li><span class="blue">Blue</span> above the monthly target.</li><li><span class="neutral">Grey</span> no judgement: goals, benchmarks and the hold counterfactual.</li></ul></div>
     </div>
   `;
 }

@@ -302,9 +302,27 @@ def test_login_page_keeps_a_side_margin_on_phones():
 
 
 def test_web_dashboard_uses_shared_chart_palette():
-    assert 'backgroundColor: values.map(v => v >= 0 ? theme.series : theme.negative)' in DASHBOARD_HTML
-    assert 'value < 0 ? theme.negative : value < floor ? theme.attention : value <= target ? theme.onTarget : theme.info' in DASHBOARD_HTML
+    assert "function returnBandColor(value, floor=targetFloor(), target=targetReturn())" in DASHBOARD_HTML
+    assert "return v < floor ? theme.attention : v <= target ? theme.onTarget : theme.info;" in DASHBOARD_HTML
+    assert "const bandColor = (value) => returnBandColor(value, floor, target);" in DASHBOARD_HTML
+    assert "--color-on-target:#7ee092" in DASHBOARD_HTML
     assert 'backgroundColor:theme.counterfactual' in DASHBOARD_HTML
+    assert "theme.series" not in DASHBOARD_HTML
+
+
+def test_colour_means_news_not_sign():
+    # Monthly P&L and options-cycle P&L bars take the month's return band.
+    assert DASHBOARD_HTML.count("backgroundColor: barColors,") == 2
+    assert "returnBandColor(displayMonthReturn(r))" in DASHBOARD_HTML
+    assert "returnBandColor(ret)" in DASHBOARD_HTML
+    # Put buckets are judged against the target delta range; calls only by profit or loss.
+    assert "const PUT_TARGET_RISK = {min: 0.15, max: 0.25};" in DASHBOARD_HTML
+    assert "strikeQualityChart(\"Call / Exit Quality\", callRows, qualityRange, null)" in DASHBOARD_HTML
+    # Costs read as caution, hypotheticals and goals carry no news colour.
+    assert '{key:"cap_drag",label:"Cap drag",format:fmtMoney,num:true,className:v=>(numeric(v)||0)>0?"warn-text":"neutral"}' in DASHBOARD_HTML
+    assert '{key:"counterfactual_total_pnl",label:"Hold total",format:fmtMoney,num:true}' in DASHBOARD_HTML
+    assert 'if (label === "Target P&L") tone = "neutral";' in DASHBOARD_HTML
+    assert '{label:"Actual", value:summary.actual_total_pnl, color:theme.accent}' in DASHBOARD_HTML
 
 
 def test_web_dashboard_has_assignment_quality_renderer():
