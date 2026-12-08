@@ -233,6 +233,15 @@ Recommended defaults:
     is not assigned to that cycle. The cycle projection is realized cycle P&L
     plus accounting open premium, ITM put assignment P&L, and ITM covered-call
     stock P&L.
+15. The per-position projected P&L of an open short option (web Open option
+    shorts table and mobile `projected_pnl`) uses the same expiry logic as
+    rule 14. Put: accounting open premium less the current assignment gap
+    `(strike - price) * contracts * 100` when ITM. Call: accounting open
+    premium plus, when ITM, `(strike - cost basis)` for each covered
+    assignment-derived share, oldest lots first, earliest expiry and lowest
+    strike first. The call's intrinsic value is a hypothetical cost, not a
+    loss: the projection is negative only when the strike is below the cost
+    basis. Shares without assignment-derived inventory add zero.
 
 ## Open Decisions
 
